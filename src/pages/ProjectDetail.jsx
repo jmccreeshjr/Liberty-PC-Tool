@@ -357,9 +357,24 @@ export default function ProjectDetail({ user, onLogout }) {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#f0f2f5' }}>
 
+      <style>{`
+        @media (max-width: 640px) {
+          .lib-pd-header { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; padding: 12px 16px !important; }
+          .lib-pd-left { flex-wrap: wrap !important; gap: 6px !important; }
+          .lib-pd-sep { display: none !important; }
+          .lib-pd-projname { font-size: 11px !important; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+          .lib-pd-right { gap: 8px !important; flex-wrap: wrap !important; }
+          .lib-pd-right > span { display: none !important; }
+          .lib-pd-body { padding: 12px !important; }
+          .lib-pd-body > .lib-pd-header-card { padding: 16px !important; }
+          .lib-pd-phases span { display: none !important; }
+          .lib-pd-action-form { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a' }} className="px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+      <header style={{ backgroundColor: '#1a2b4a' }} className="lib-pd-header px-6 py-3 flex items-center justify-between">
+        <div className="lib-pd-left flex items-center gap-4">
           <div className="flex items-center gap-2">
             <div className="bg-white rounded w-8 h-8 flex items-center justify-center">
               <span className="font-black text-sm" style={{ color: '#1a2b4a' }}>L</span>
@@ -369,14 +384,14 @@ export default function ProjectDetail({ user, onLogout }) {
               <div className="text-blue-300 text-xs leading-none">INTEGRATED SOLUTIONS</div>
             </div>
           </div>
-          <div className="w-px h-8 bg-white opacity-20" />
+          <div className="lib-pd-sep w-px h-8 bg-white opacity-20" />
           <button onClick={() => navigate('/dashboard')} className="text-blue-300 text-sm hover:text-white transition">
             ← PC Lifecycle Board
           </button>
-          <div className="w-px h-8 bg-white opacity-20" />
-          <span className="text-white font-semibold text-sm">{project.number} — {project.name}</span>
+          <div className="lib-pd-sep w-px h-8 bg-white opacity-20" />
+          <span className="lib-pd-projname text-white font-semibold text-sm">{project.number} — {project.name}</span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="lib-pd-right flex items-center gap-4">
           {source === 'mock' && (
             <span style={{ backgroundColor: '#f59e0b', color: 'white', fontSize: '11px', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
               DEMO DATA
@@ -393,7 +408,7 @@ export default function ProjectDetail({ user, onLogout }) {
         </div>
       </header>
 
-      <div className="px-6 py-6 max-w-6xl mx-auto">
+      <div className="lib-pd-body px-6 py-6 max-w-6xl mx-auto">
 
         {/* Project Header Card */}
         <div className="bg-white rounded-xl shadow-sm p-6 mb-5">
@@ -430,7 +445,7 @@ export default function ProjectDetail({ user, onLogout }) {
               {PHASES.map(p => (
                 <div key={p.num} className="flex-1">
                   <div className="h-2 rounded-full mb-1" style={{ backgroundColor: p.num <= project.phase ? phase.color : '#e5e7eb', opacity: p.num === project.phase ? 1 : p.num < project.phase ? 0.5 : 0.2 }} />
-                  <div className="text-center" style={{ fontSize: '9px', color: p.num === project.phase ? phase.color : '#9ca3af', fontWeight: p.num === project.phase ? 700 : 400 }}>Ph {p.num}</div>
+                  <div className="lib-pd-phases text-center" style={{ fontSize: '9px', color: p.num === project.phase ? phase.color : '#9ca3af', fontWeight: p.num === project.phase ? 700 : 400 }}>Ph {p.num}</div>
                 </div>
               ))}
             </div>

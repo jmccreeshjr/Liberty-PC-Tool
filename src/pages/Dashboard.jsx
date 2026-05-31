@@ -108,13 +108,27 @@ export default function Dashboard({ user, onLogout }) {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
 
+      <style>{`
+        @media (max-width: 640px) {
+          .lib-dash-header { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; padding: 12px 16px !important; }
+          .lib-dash-nav { flex-wrap: wrap !important; gap: 8px !important; width: 100%; }
+          .lib-dash-nav span { display: none !important; }
+          .lib-dash-stats { flex-wrap: wrap !important; gap: 8px 20px !important; padding: 8px 16px !important; }
+          .lib-dash-body { padding: 12px !important; }
+          .lib-filter-bar { flex-wrap: wrap !important; gap: 6px !important; }
+          .lib-search { flex-direction: column !important; }
+          .lib-alert-row { flex-wrap: wrap !important; gap: 6px !important; }
+          .lib-alert-msg { display: none !important; }
+        }
+      `}</style>
+
       {/* Header */}
-      <div style={{ backgroundColor: '#1a2b4a', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="lib-dash-header" style={{ backgroundColor: '#1a2b4a', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h1 style={{ color: 'white', fontSize: '22px', fontWeight: 'bold', margin: 0 }}>Liberty PC Lifecycle Board</h1>
           <p style={{ color: '#93c5fd', fontSize: '13px', margin: 0 }}>Liberty Integrated Solutions</p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div className="lib-dash-nav" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ color: '#93c5fd', fontSize: '14px' }}>{user?.name} — {user?.role}</span>
           <button onClick={() => navigate('/inbox')}
             style={{ backgroundColor: 'transparent', color: '#93c5fd', border: '1px solid rgba(147,197,253,0.4)', borderRadius: '6px', padding: '7px 14px', cursor: 'pointer', fontSize: '13px', fontWeight: '500' }}>
@@ -144,7 +158,7 @@ export default function Dashboard({ user, onLogout }) {
       </div>
 
       {/* Live Stats Bar */}
-      <div style={{ backgroundColor: '#1e3a5f', padding: '8px 24px', display: 'flex', gap: '32px' }}>
+      <div className="lib-dash-stats" style={{ backgroundColor: '#1e3a5f', padding: '8px 24px', display: 'flex', gap: '32px' }}>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>Total: <strong style={{ color: 'white' }}>{projects.length}</strong></span>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>On Track: <strong style={{ color: '#10b981' }}>{projects.filter(p => p.status === 'On Track').length}</strong></span>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>At Risk: <strong style={{ color: '#f59e0b' }}>{projects.filter(p => p.status === 'At Risk').length}</strong></span>
@@ -187,7 +201,7 @@ export default function Dashboard({ user, onLogout }) {
                 const isActing   = dismissingAlert === alertKey || snoozingAlert === alertKey
 
                 return (
-                  <div key={alertKey} style={{
+                  <div key={alertKey} className="lib-alert-row" style={{
                     display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 16px',
                     borderBottom: i < alerts.length - 1 ? '1px solid #f8fafc' : 'none',
                     backgroundColor: isAlert ? '#fff9f9' : '#fffdf0',
@@ -209,7 +223,7 @@ export default function Dashboard({ user, onLogout }) {
                     </button>
 
                     {/* Message */}
-                    <span style={{ fontSize: '12px', color: '#6b7280', flex: 1 }}>{alert.message}</span>
+                    <span className="lib-alert-msg" style={{ fontSize: '12px', color: '#6b7280', flex: 1 }}>{alert.message}</span>
 
                     {/* Snooze dropdown */}
                     <select
@@ -239,7 +253,7 @@ export default function Dashboard({ user, onLogout }) {
       )}
 
       {/* Main Content */}
-      <div style={{ padding: '20px 24px' }}>
+      <div className="lib-dash-body" style={{ padding: '20px 24px' }}>
 
         {/* Search & Filters */}
         <div style={{ display: 'flex', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
