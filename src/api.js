@@ -231,3 +231,38 @@ export async function resyncAllFromTemplate(userRole) {
   })
   return res.json()
 }
+
+// ─── Feedback / Ideas ─────────────────────────────────────────────────────────
+
+export async function submitFeedback(data) {
+  const res = await fetch(`${API_URL}/feedback`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  return res.json()
+}
+
+export async function getFeedback(userRole) {
+  const res = await fetch(`${API_URL}/feedback`, {
+    headers: { 'x-user-role': userRole || '' },
+  })
+  return res.json()
+}
+
+export async function updateFeedback(id, data, userRole) {
+  const res = await fetch(`${API_URL}/feedback/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': userRole || '' },
+    body: JSON.stringify(data),
+  })
+  return res.json()
+}
+
+export async function deleteFeedback(id, userRole) {
+  const res = await fetch(`${API_URL}/feedback/${id}`, {
+    method: 'DELETE',
+    headers: { 'x-user-role': userRole || '' },
+  })
+  return res.json()
+}

@@ -7,6 +7,7 @@ import Inbox from './pages/Inbox'
 import Settings from './pages/Settings'
 import Reports        from './pages/Reports'
 import SopGovernance  from './pages/SopGovernance'
+import Ideas          from './pages/Ideas'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -21,6 +22,7 @@ function App() {
         <Route path="/settings"  element={user ? <Settings    user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" />} />
         <Route path="/reports"   element={user ? <Reports        user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" />} />
         <Route path="/sop-governance" element={user ? <SopGovernance user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" />} />
+        <Route path="/ideas"     element={user ? <Ideas       user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" />} />
         <Route path="*"          element={<Navigate to={user ? '/dashboard' : '/login'} />} />
       </Routes>
     </BrowserRouter>

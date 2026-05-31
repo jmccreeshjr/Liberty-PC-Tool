@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { path: '/reports',        icon: '📊', label: 'Reports',        roles: ['Project Coordinator', 'Executive'] },
   { path: '/settings',       icon: '⚙️', label: 'Settings',       roles: ['Project Coordinator', 'Executive'] },
   { path: '/sop-governance', icon: '📐', label: 'SOP Governance', roles: ['Project Coordinator', 'Admin', 'Executive'] },
+  { path: '/ideas',          icon: '💡', label: 'Ideas'           },
 ]
 
 export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docked, setDocked }) {
