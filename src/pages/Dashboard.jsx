@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getProjects, getAlertSettings, getActionItems, dismissAlert, snoozeAlert } from '../api'
 import { evaluateAlerts } from '../utils/evaluateAlerts'
 import AddProjectPanel from '../components/AddProjectPanel'
+import PageShell from '../components/PageShell'
 
 const PHASE_COLORS = {
   1: '#64748b', 2: '#3b82f6', 3: '#8b5cf6',
@@ -106,55 +107,19 @@ export default function Dashboard({ user, onLogout }) {
   const warnAlerts   = alerts.filter(a => a.severity === 'warning')
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .lib-dash-header { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; padding: 12px 16px !important; }
-          .lib-dash-nav { flex-wrap: wrap !important; gap: 8px !important; width: 100%; }
-          .lib-dash-nav span { display: none !important; }
-          .lib-dash-stats { flex-wrap: wrap !important; gap: 8px 20px !important; padding: 8px 16px !important; }
-          .lib-dash-body { padding: 12px !important; }
-          .lib-filter-bar { flex-wrap: wrap !important; gap: 6px !important; }
-          .lib-search { flex-direction: column !important; }
-          .lib-alert-row { flex-wrap: wrap !important; gap: 6px !important; }
-          .lib-alert-msg { display: none !important; }
-        }
-      `}</style>
-
       {/* Header */}
-      <div className="lib-dash-header" style={{ backgroundColor: '#1a2b4a', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h1 style={{ color: 'white', fontSize: '22px', fontWeight: 'bold', margin: 0 }}>Liberty PC Lifecycle Board</h1>
-          <p style={{ color: '#93c5fd', fontSize: '13px', margin: 0 }}>Liberty Integrated Solutions</p>
+          <h1 style={{ color: 'white', fontSize: '20px', fontWeight: 'bold', margin: 0 }}>PC Lifecycle Board</h1>
+          <p style={{ color: '#93c5fd', fontSize: '12px', margin: 0 }}>Liberty Integrated Solutions</p>
         </div>
-        <div className="lib-dash-nav" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span style={{ color: '#93c5fd', fontSize: '14px' }}>{user?.name} — {user?.role}</span>
-          <button onClick={() => navigate('/inbox')}
-            style={{ backgroundColor: 'transparent', color: '#93c5fd', border: '1px solid rgba(147,197,253,0.4)', borderRadius: '6px', padding: '7px 14px', cursor: 'pointer', fontSize: '13px', fontWeight: '500' }}>
-            📋 Inbox
-          </button>
-          {(user?.role === 'Project Coordinator' || user?.role === 'Executive') && (
-            <>
-              <button onClick={() => navigate('/reports')}
-                style={{ backgroundColor: 'transparent', color: '#93c5fd', border: '1px solid rgba(147,197,253,0.4)', borderRadius: '6px', padding: '7px 14px', cursor: 'pointer', fontSize: '13px', fontWeight: '500' }}>
-                📊 Reports
-              </button>
-              <button onClick={() => navigate('/settings')}
-                style={{ backgroundColor: 'transparent', color: '#93c5fd', border: '1px solid rgba(147,197,253,0.4)', borderRadius: '6px', padding: '7px 14px', cursor: 'pointer', fontSize: '13px', fontWeight: '500' }}>
-                ⚙️ Settings
-              </button>
-            </>
-          )}
-          <button onClick={() => setShowAddPanel(true)}
-            style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer', fontSize: '14px', fontWeight: '600' }}>
-            + Add Project
-          </button>
-          <button onClick={onLogout}
-            style={{ backgroundColor: 'white', color: '#1a2b4a', border: 'none', borderRadius: '20px', padding: '6px 16px', cursor: 'pointer', fontWeight: '600', fontSize: '13px' }}>
-            Sign Out
-          </button>
-        </div>
+        <button onClick={() => setShowAddPanel(true)}
+          style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', padding: '8px 16px', cursor: 'pointer', fontSize: '13px', fontWeight: '600' }}>
+          + Add Project
+        </button>
       </div>
 
       {/* Live Stats Bar */}
@@ -350,5 +315,6 @@ export default function Dashboard({ user, onLogout }) {
       )}
 
     </div>
+    </PageShell>
   )
 }

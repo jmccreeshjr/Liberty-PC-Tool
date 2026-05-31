@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { getProject, seedProjectTasks, updateTask, advancePhase, getProjectActionItems, createActionItem, updateActionItem, deleteActionItem, addStatusUpdate, updateProjectAlertOverrides } from '../api'
 import EditProjectPanel from '../components/EditProjectPanel'
+import PageShell from '../components/PageShell'
 
 const PHASES = [
   { num: 1, name: 'Business Development', color: '#64748b' },
@@ -355,60 +356,36 @@ export default function ProjectDetail({ user, onLogout }) {
   const displayDone  = displayTasks.filter(t => t.done).length
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div className="min-h-screen" style={{ backgroundColor: '#f0f2f5' }}>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .lib-pd-header { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; padding: 12px 16px !important; }
-          .lib-pd-left { flex-wrap: wrap !important; gap: 6px !important; }
-          .lib-pd-sep { display: none !important; }
-          .lib-pd-projname { font-size: 11px !important; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-          .lib-pd-right { gap: 8px !important; flex-wrap: wrap !important; }
-          .lib-pd-right > span { display: none !important; }
-          .lib-pd-body { padding: 12px !important; }
-          .lib-pd-body > .lib-pd-header-card { padding: 16px !important; }
-          .lib-pd-phases span { display: none !important; }
-          .lib-pd-action-form { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
-
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a' }} className="lib-pd-header px-6 py-3 flex items-center justify-between">
-        <div className="lib-pd-left flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <div className="bg-white rounded w-8 h-8 flex items-center justify-center">
-              <span className="font-black text-sm" style={{ color: '#1a2b4a' }}>L</span>
-            </div>
-            <div>
-              <div className="text-white font-bold text-sm leading-none">LIBERTY</div>
-              <div className="text-blue-300 text-xs leading-none">INTEGRATED SOLUTIONS</div>
-            </div>
-          </div>
-          <div className="lib-pd-sep w-px h-8 bg-white opacity-20" />
-          <button onClick={() => navigate('/dashboard')} className="text-blue-300 text-sm hover:text-white transition">
-            ← PC Lifecycle Board
+      <header style={{ backgroundColor: '#1a2b4a', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, overflow: 'hidden' }}>
+          <button onClick={() => navigate('/dashboard')} style={{ color: '#93c5fd', fontSize: '13px', background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
+            ← Projects
           </button>
-          <div className="lib-pd-sep w-px h-8 bg-white opacity-20" />
-          <span className="lib-pd-projname text-white font-semibold text-sm">{project.number} — {project.name}</span>
-        </div>
-        <div className="lib-pd-right flex items-center gap-4">
+          <span style={{ color: 'rgba(255,255,255,0.2)', flexShrink: 0 }}>|</span>
           {source === 'mock' && (
-            <span style={{ backgroundColor: '#f59e0b', color: 'white', fontSize: '11px', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+            <span style={{ backgroundColor: '#f59e0b', color: 'white', fontSize: '11px', padding: '2px 8px', borderRadius: '4px', fontWeight: 600, flexShrink: 0 }}>
               DEMO DATA
             </span>
           )}
+          <span style={{ color: 'white', fontWeight: 600, fontSize: '14px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {project.number} — {project.name}
+          </span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           {source === 'api' && (
             <button onClick={() => setShowEditPanel(true)}
               style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', padding: '6px 14px', cursor: 'pointer', fontSize: '13px', fontWeight: '600' }}>
               ✏ Edit Project
             </button>
           )}
-          <span className="text-blue-200 text-sm">{user.name} — {user.role}</span>
-          <button onClick={onLogout} className="bg-white text-sm font-medium px-4 py-1.5 rounded-full" style={{ color: '#1a2b4a' }}>Sign Out</button>
         </div>
       </header>
 
-      <div className="lib-pd-body px-6 py-6 max-w-6xl mx-auto">
+      <div className="px-6 py-6 max-w-6xl mx-auto">
 
         {/* Project Header Card */}
         <div className="bg-white rounded-xl shadow-sm p-6 mb-5">
@@ -930,5 +907,6 @@ export default function ProjectDetail({ user, onLogout }) {
       )}
 
     </div>
+    </PageShell>
   )
 }

@@ -5,6 +5,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getProjects } from '../api'
+import PageShell from '../components/PageShell'
 
 const PHASE_LABELS = {
   1: 'Lead/Inquiry',
@@ -331,7 +332,7 @@ function FinancialReport({ projects }) {
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 
-export default function Reports({ user }) {
+export default function Reports({ user, onLogout }) {
   const navigate  = useNavigate()
   const [projects, setProjects]     = useState([])
   const [loading,  setLoading]      = useState(true)
@@ -370,6 +371,7 @@ export default function Reports({ user }) {
   ]
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <>
       {/* ── Print-only styles injected into head at runtime ── */}
       <style>{`
@@ -555,5 +557,6 @@ export default function Reports({ user }) {
         </div>
       </div>
     </>
+    </PageShell>
   )
 }

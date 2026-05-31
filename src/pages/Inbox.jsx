@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getActionItems, updateActionItem, deleteActionItem } from '../api'
+import PageShell from '../components/PageShell'
 
 const PRIORITY_CONFIG = {
   'Low':      { bg: '#f1f5f9', text: '#64748b' },
@@ -120,57 +121,28 @@ export default function Inbox({ user, onLogout }) {
   const overdueCount  = items.filter(i => isOverdue(i.dueDate) && i.status !== 'Resolved' && i.status !== 'Closed').length
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .lib-inbox-header { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; padding: 12px 16px !important; }
-          .lib-inbox-left { gap: 8px !important; flex-wrap: wrap !important; }
-          .lib-inbox-sep { display: none !important; }
-          .lib-inbox-title { font-size: 12px !important; }
-          .lib-inbox-right { gap: 8px !important; }
-          .lib-inbox-right span { display: none !important; }
-          .lib-inbox-stats { flex-wrap: wrap !important; gap: 6px 16px !important; padding: 8px 16px !important; }
-          .lib-inbox-body { padding: 12px !important; }
-        }
-      `}</style>
-
       {/* Header */}
-      <header className="lib-inbox-header" style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div className="lib-inbox-left" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ backgroundColor: 'white', borderRadius: '6px', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontWeight: 900, fontSize: '14px', color: '#1a2b4a' }}>L</span>
-            </div>
-            <div>
-              <div style={{ color: 'white', fontWeight: 'bold', fontSize: '14px', lineHeight: 1 }}>LIBERTY</div>
-              <div style={{ color: '#93c5fd', fontSize: '11px', lineHeight: 1 }}>INTEGRATED SOLUTIONS</div>
-            </div>
-          </div>
-          <div className="lib-inbox-sep" style={{ width: '1px', height: '32px', backgroundColor: 'rgba(255,255,255,0.2)' }} />
-          <button onClick={() => navigate('/dashboard')} style={{ color: '#93c5fd', fontSize: '13px', background: 'none', border: 'none', cursor: 'pointer' }}>
-            ← PC Lifecycle Board
-          </button>
-          <div className="lib-inbox-sep" style={{ width: '1px', height: '32px', backgroundColor: 'rgba(255,255,255,0.2)' }} />
-          <span className="lib-inbox-title" style={{ color: 'white', fontWeight: '600', fontSize: '14px' }}>
-            {isManager ? 'Action Item Inbox — All Projects' : `My Action Items — ${user.name}`}
-          </span>
-        </div>
-        <div className="lib-inbox-right" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <span style={{ color: '#93c5fd', fontSize: '13px' }}>{user.name} — {user.role}</span>
-          <button onClick={onLogout} style={{ backgroundColor: 'white', color: '#1a2b4a', border: 'none', borderRadius: '20px', padding: '6px 16px', cursor: 'pointer', fontWeight: '600', fontSize: '13px' }}>Sign Out</button>
-        </div>
+      <header style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <span style={{ color: 'white', fontWeight: '700', fontSize: '16px' }}>
+          📋 {isManager ? 'Action Item Inbox' : 'My Action Items'}
+        </span>
+        {!isManager && (
+          <span style={{ color: '#93c5fd', fontSize: '13px' }}>— {user.name}</span>
+        )}
       </header>
 
       {/* Stats Bar */}
-      <div className="lib-inbox-stats" style={{ backgroundColor: '#1e3a5f', padding: '8px 24px', display: 'flex', gap: '32px' }}>
+      <div style={{ backgroundColor: '#1e3a5f', padding: '8px 24px', display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>Open: <strong style={{ color: '#ef4444' }}>{openCount}</strong></span>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>In Progress: <strong style={{ color: '#f59e0b' }}>{inProgressCount}</strong></span>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>Overdue: <strong style={{ color: '#f97316' }}>{overdueCount}</strong></span>
         <span style={{ color: '#93c5fd', fontSize: '13px' }}>Total: <strong style={{ color: 'white' }}>{items.length}</strong></span>
       </div>
 
-      <div className="lib-inbox-body" style={{ padding: '24px', maxWidth: '900px', margin: '0 auto' }}>
+      <div style={{ padding: '24px', maxWidth: '900px', margin: '0 auto' }}>
 
         {/* Search Bar (PC / Executive only) */}
         {isManager && (
@@ -342,5 +314,6 @@ export default function Inbox({ user, onLogout }) {
         )}
       </div>
     </div>
+    </PageShell>
   )
 }

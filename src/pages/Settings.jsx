@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getAlertSettings, updateAlertSettings, getProjects, updateProjectAlertOverrides } from '../api'
+import PageShell from '../components/PageShell'
 
 const THRESHOLD_FIELDS = [
   { key: 'phaseStuckDays',        label: 'Phase Stuck',            description: 'Flag when a project has been in the same phase for this many days', unit: 'days' },
@@ -104,31 +105,12 @@ export default function Settings({ user, onLogout }) {
   )
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
 
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ backgroundColor: 'white', borderRadius: '6px', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontWeight: 900, fontSize: '14px', color: '#1a2b4a' }}>L</span>
-            </div>
-            <div>
-              <div style={{ color: 'white', fontWeight: 'bold', fontSize: '14px', lineHeight: 1 }}>LIBERTY</div>
-              <div style={{ color: '#93c5fd', fontSize: '11px', lineHeight: 1 }}>INTEGRATED SOLUTIONS</div>
-            </div>
-          </div>
-          <div style={{ width: '1px', height: '32px', backgroundColor: 'rgba(255,255,255,0.2)' }} />
-          <button onClick={() => navigate('/dashboard')} style={{ color: '#93c5fd', fontSize: '13px', background: 'none', border: 'none', cursor: 'pointer' }}>
-            ← PC Lifecycle Board
-          </button>
-          <div style={{ width: '1px', height: '32px', backgroundColor: 'rgba(255,255,255,0.2)' }} />
-          <span style={{ color: 'white', fontWeight: '600', fontSize: '14px' }}>⚙️ Alert Settings</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <span style={{ color: '#93c5fd', fontSize: '13px' }}>{user.name} — {user.role}</span>
-          <button onClick={onLogout} style={{ backgroundColor: 'white', color: '#1a2b4a', border: 'none', borderRadius: '20px', padding: '6px 16px', cursor: 'pointer', fontWeight: '600', fontSize: '13px' }}>Sign Out</button>
-        </div>
+      <header style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <span style={{ color: 'white', fontWeight: '700', fontSize: '16px' }}>⚙️ Alert Settings</span>
       </header>
 
       <div style={{ padding: '32px', maxWidth: '860px', margin: '0 auto' }}>
@@ -292,5 +274,6 @@ export default function Settings({ user, onLogout }) {
 
       </div>
     </div>
+    </PageShell>
   )
 }

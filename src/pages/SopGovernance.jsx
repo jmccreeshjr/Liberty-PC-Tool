@@ -5,6 +5,7 @@
 
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import PageShell from '../components/PageShell'
 import {
   getSopTemplate,
   addSopTemplateTask,
@@ -181,7 +182,7 @@ function TaskRow({ task, userRole, onUpdated, onDeleted }) {
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 
-export default function SopGovernance({ user }) {
+export default function SopGovernance({ user, onLogout }) {
   const navigate   = useNavigate()
   const userRole   = user?.role || ''
 
@@ -241,18 +242,14 @@ export default function SopGovernance({ user }) {
   if (error)   return <div style={{ padding: 40, textAlign: 'center', color: '#dc2626' }}>Error: {error}</div>
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
 
       {/* Header */}
-      <div style={{ background: '#1e3a5f', color: 'white', padding: '16px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <button onClick={() => navigate('/')} style={{ background: 'rgba(255,255,255,0.15)', border: 'none', color: 'white', padding: '6px 12px', borderRadius: 6, cursor: 'pointer', fontSize: 13 }}>
-            ← Dashboard
-          </button>
-          <div>
-            <div style={{ fontWeight: 800, fontSize: 18 }}>SOP Task Governance</div>
-            <div style={{ fontSize: 12, opacity: 0.7, marginTop: 1 }}>Manage the master SOP task library · Changes apply to all projects</div>
-          </div>
+      <div style={{ background: '#1e3a5f', color: 'white', padding: '14px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div>
+          <div style={{ fontWeight: 800, fontSize: 17 }}>📐 SOP Task Governance</div>
+          <div style={{ fontSize: 11, opacity: 0.7, marginTop: 2 }}>Manage the master SOP task library · Changes apply to all projects</div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           {syncMsg && <span style={{ fontSize: 12, color: '#86efac', background: 'rgba(22,163,74,0.2)', padding: '4px 10px', borderRadius: 6 }}>{syncMsg}</span>}
@@ -343,6 +340,7 @@ export default function SopGovernance({ user }) {
         })}
       </div>
     </div>
+    </PageShell>
   )
 }
 
