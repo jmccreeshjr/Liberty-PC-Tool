@@ -45,12 +45,10 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
 
   return (
     <div style={{
-      position: 'fixed', top: 0, bottom: 0, [docked]: 0,
-      width: W, backgroundColor: '#1a2b4a',
+      width: '100%', height: '100%', minHeight: '100vh',
+      backgroundColor: '#1a2b4a',
       display: 'flex', flexDirection: 'column',
-      transition: 'width 0.2s ease',
-      zIndex: 200, overflow: 'hidden',
-      boxShadow: docked === 'left' ? '2px 0 10px rgba(0,0,0,0.25)' : '-2px 0 10px rgba(0,0,0,0.25)',
+      overflow: 'hidden',
     }}>
 
       {/* ── Logo + collapse button ── */}
