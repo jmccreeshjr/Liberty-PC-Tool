@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { getProject } from '../api'
+import PageShell from '../components/PageShell'
 
 const PHASES = [
   { num: 1, name: 'Business Development',  color: '#64748b' },
@@ -153,31 +154,16 @@ export default function ProjectDetail({ user, onLogout }) {
   const doneTasks = tasks.filter(t => t.done).length
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div className="min-h-screen" style={{ backgroundColor: '#f0f2f5' }}>
 
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a' }} className="px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <div className="bg-white rounded w-8 h-8 flex items-center justify-center">
-              <span className="font-black text-sm" style={{ color: '#1a2b4a' }}>L</span>
-            </div>
-            <div>
-              <div className="text-white font-bold text-sm leading-none">LIBERTY</div>
-              <div className="text-blue-300 text-xs leading-none">INTEGRATED SOLUTIONS</div>
-            </div>
-          </div>
-          <div className="w-px h-8 bg-white opacity-20" />
-          <button onClick={() => navigate('/dashboard')} className="text-blue-300 text-sm hover:text-white transition">
-            ← PC Lifecycle Board
-          </button>
-          <div className="w-px h-8 bg-white opacity-20" />
-          <span className="text-white font-semibold text-sm">{project.number} — {project.name}</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-blue-200 text-sm">{user?.name}</span>
-          <button onClick={onLogout} className="bg-white text-sm font-medium px-4 py-1.5 rounded-full" style={{ color: '#1a2b4a' }}>Sign Out</button>
-        </div>
+      <header style={{ backgroundColor: '#1a2b4a' }} className="px-6 py-3 flex items-center gap-3">
+        <button onClick={() => navigate('/dashboard')} className="text-blue-300 text-sm hover:text-white transition">
+          ← Dashboard
+        </button>
+        <div className="w-px h-5 bg-white opacity-20" />
+        <span className="text-white font-semibold text-sm">{project.number} — {project.name}</span>
       </header>
 
       <div className="px-6 py-6 max-w-6xl mx-auto">
@@ -342,5 +328,12 @@ export default function ProjectDetail({ user, onLogout }) {
         </div>
       </div>
     </div>
+  )
+}
+
+        </div>
+      </div>
+    </div>
+    </PageShell>
   )
 }

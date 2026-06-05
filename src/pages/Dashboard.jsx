@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getProjects } from '../api'
 import AddProjectModal from '../components/AddProjectModal'
+import PageShell from '../components/PageShell'
 
 const PHASE_COLORS = {
   1: '#64748b', 2: '#3b82f6', 3: '#8b5cf6',
@@ -47,17 +48,17 @@ export default function Dashboard({ user, onLogout }) {
   })
 
   return (
+    <PageShell user={user} onLogout={onLogout}>
     <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
       {/* Header */}
-      <div style={{ backgroundColor: '#1a2b4a', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h1 style={{ color: 'white', fontSize: '22px', fontWeight: 'bold', margin: 0 }}>Liberty PC Lifecycle Board</h1>
-          <p style={{ color: '#93c5fd', fontSize: '13px', margin: 0 }}>Liberty Integrated Solutions</p>
+          <h1 style={{ color: 'white', fontSize: '20px', fontWeight: 'bold', margin: 0 }}>PC Lifecycle Board</h1>
+          <p style={{ color: '#93c5fd', fontSize: '12px', margin: 0 }}>Liberty Integrated Solutions</p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <span style={{ color: '#93c5fd', fontSize: '14px' }}>{user?.name} — {user?.role}</span>
-          <button onClick={() => setShowAddModal(true)} style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', padding: '6px 16px', cursor: 'pointer', fontWeight: 600, fontSize: '14px' }}>+ New Project</button>
-          <button onClick={onLogout} style={{ backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '6px', padding: '6px 14px', cursor: 'pointer' }}>Logout</button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ color: '#93c5fd', fontSize: '13px' }}>{user?.name}</span>
+          <button onClick={() => setShowAddModal(true)} style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', padding: '6px 16px', cursor: 'pointer', fontWeight: 600, fontSize: '13px' }}>+ New Project</button>
         </div>
       </div>
 
@@ -128,5 +129,6 @@ export default function Dashboard({ user, onLogout }) {
         />
       )}
     </div>
+    </PageShell>
   )
 }
