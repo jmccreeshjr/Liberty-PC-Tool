@@ -328,12 +328,6 @@ export default function ProjectDetail({ user, onLogout }) {
         </div>
       </div>
     </div>
-  )
-}
-
-        </div>
-      </div>
-    </div>
     </PageShell>
   )
 }
