@@ -8,15 +8,17 @@ import { getProjects } from '../api'
 import PageShell from '../components/PageShell'
 
 const PHASE_LABELS = {
-  1: 'Lead/Inquiry',
-  2: 'Estimating',
-  3: 'Pre-Award',
-  4: 'Pre-Construction',
-  5: 'Construction',
-  6: 'Safety & Compliance',
-  7: 'Billing',
-  8: 'Closeout',
-  9: 'Archived',
+  1: 'Business Development & Lead Generation',
+  2: 'Bid Preparation',
+  3: 'Estimate Takeoff & Submission',
+  4: 'Sales Follow-Up',
+  5: 'Job Awarded',
+  6: 'Estimating Turnover & Ops Budget',
+  7: 'Preconstruction Planning',
+  8: 'Mobilization',
+  9: 'Job Execution',
+  10: 'Job Closeout',
+  11: 'Lessons Learned',
 }
 
 const STATUS_COLORS = {
@@ -133,10 +135,10 @@ function JobStatusReport({ projects }) {
 }
 
 function SopComplianceReport({ projects }) {
-  const phases = [1,2,3,4,5,6,7,8,9]
+  const phases = [1,2,3,4,5,6,7,8,9,10,11]
 
   function phaseStats(project, phase) {
-    const tasks    = (project.sopTasks || []).filter(t => t.phase === phase)
+    const tasks    = (project.sopTasks || []).filter(t => t.phase === phase && !t.recurring)
     const required = tasks.filter(t => t.required)
     const done     = tasks.filter(t => t.done)
     const reqDone  = required.filter(t => t.done)
@@ -216,7 +218,7 @@ function SopComplianceReport({ projects }) {
 
 function FinancialReport({ projects }) {
   const rows = [...projects]
-    .filter(p => p.phase >= 3)
+    .filter(p => p.phase >= 5)
     .sort((a, b) => (b.contractValue || 0) - (a.contractValue || 0))
 
   const totalContract = rows.reduce((sum, p) => sum + (p.contractValue || 0), 0)
@@ -252,7 +254,7 @@ function FinancialReport({ projects }) {
         <h2>Financial Snapshot</h2>
         <button className="btn-csv" onClick={exportCsv}>⬇ CSV</button>
       </div>
-      <p className="report-subtitle">Contract values, billing progress, and open items for Phase 3+ projects.</p>
+      <p className="report-subtitle">Contract values, billing progress, and open items for Phase 5+ (awarded) projects.</p>
       <div className="summary-cards">
         <div className="summary-card">
           <div className="summary-label">Total Contract Value</div>

@@ -2,15 +2,17 @@ import { useState } from 'react'
 import { createProject } from '../api'
 
 const PHASES = [
-  { num: 1, label: 'Phase 1 — Business Development' },
-  { num: 2, label: 'Phase 2 — Estimating' },
-  { num: 3, label: 'Phase 3 — Contract & Award' },
-  { num: 4, label: 'Phase 4 — Preconstruction' },
-  { num: 5, label: 'Phase 5 — Project Execution' },
-  { num: 6, label: 'Phase 6 — Safety & QA/QC' },
-  { num: 7, label: 'Phase 7 — Financial & Billing' },
-  { num: 8, label: 'Phase 8 — Closeout' },
-  { num: 9, label: 'Phase 9 — Post-Project Review' },
+  { num: 1,  label: 'Phase 1 — Business Development & Lead Generation' },
+  { num: 2,  label: 'Phase 2 — Bid Preparation' },
+  { num: 3,  label: 'Phase 3 — Estimate Takeoff & Submission' },
+  { num: 4,  label: 'Phase 4 — Sales Follow-Up' },
+  { num: 5,  label: 'Phase 5 — Job Awarded' },
+  { num: 6,  label: 'Phase 6 — Estimating Turnover & Ops Budget' },
+  { num: 7,  label: 'Phase 7 — Preconstruction Planning' },
+  { num: 8,  label: 'Phase 8 — Mobilization' },
+  { num: 9,  label: 'Phase 9 — Job Execution' },
+  { num: 10, label: 'Phase 10 — Job Closeout' },
+  { num: 11, label: 'Phase 11 — Lessons Learned' },
 ]
 
 const SECTORS = [

@@ -6,6 +6,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import PageShell from '../components/PageShell'
+import { primaryDisplayRole } from '../utils/directoryRole'
 import {
   getSopTemplate,
   addSopTemplateTask,
@@ -14,15 +15,41 @@ import {
   resyncAllFromTemplate,
 } from '../api'
 
+const PHASES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
 const PHASE_LABELS = {
-  1: 'Lead/Inquiry',   2: 'Estimating',     3: 'Pre-Award',
-  4: 'Pre-Construction', 5: 'Construction', 6: 'Safety & Compliance',
-  7: 'Billing',        8: 'Closeout',        9: 'Archived',
+  1: 'Business Development & Lead Generation',
+  2: 'Bid Preparation',
+  3: 'Estimate Takeoff & Submission',
+  4: 'Sales Follow-Up',
+  5: 'Job Awarded',
+  6: 'Estimating Turnover & Ops Budget',
+  7: 'Preconstruction Planning',
+  8: 'Mobilization',
+  9: 'Job Execution',
+  10: 'Job Closeout',
+  11: 'Lessons Learned',
 }
 
+// Directory role slugs — task.role is stored as a slug, not a display string.
 const ROLES = [
-  'PC', 'PM', 'Foreman', 'Estimator', 'Lead Estimator',
-  'Purchasing', 'Accounting', 'Safety', 'Ops Manager', 'Sales Rep', 'Admin',
+  { slug: 'pc',             label: 'PC' },
+  { slug: 'pm',             label: 'PM' },
+  { slug: 'apm',            label: 'APM' },
+  { slug: 'superintendent', label: 'Superintendent' },
+  { slug: 'foreman',        label: 'Foreman' },
+  { slug: 'estimator',      label: 'Estimator' },
+  { slug: 'lead_estimator', label: 'Lead Estimator' },
+  { slug: 'sales_rep',      label: 'Sales Rep' },
+  { slug: 'purchasing',     label: 'Purchasing' },
+  { slug: 'accounting',     label: 'Accounting' },
+  { slug: 'safety',         label: 'Safety' },
+  { slug: 'ops_manager',    label: 'Ops Manager' },
+  { slug: 'warehouse',      label: 'Warehouse' },
+  { slug: 'prefab',         label: 'Prefab' },
+  { slug: 'engineering',    label: 'Engineering' },
+  { slug: 'president',      label: 'President' },
+  { slug: 'admin',          label: 'Admin' },
 ]
 
 const EDIT_ROLES = ['PC', 'Project Coordinator', 'Admin', 'Executive']
@@ -30,7 +57,7 @@ const EDIT_ROLES = ['PC', 'Project Coordinator', 'Admin', 'Executive']
 // ─── Add Task Form ────────────────────────────────────────────────────────────
 
 function AddTaskForm({ userRole, onAdded, onCancel }) {
-  const [form, setForm] = useState({ phase: 1, role: 'PC', task: '', required: true })
+  const [form, setForm] = useState({ phase: 1, role: 'pc', task: '', required: true })
   const [saving, setSaving] = useState(false)
   const [error,  setError]  = useState(null)
 
@@ -58,7 +85,7 @@ function AddTaskForm({ userRole, onAdded, onCancel }) {
         <label style={styles.label}>Phase</label>
         <select style={styles.select} value={form.phase}
           onChange={e => setForm(f => ({ ...f, phase: Number(e.target.value) }))}>
-          {[1,2,3,4,5,6,7,8,9].map(ph => (
+          {PHASES.map(ph => (
             <option key={ph} value={ph}>{ph} – {PHASE_LABELS[ph]}</option>
           ))}
         </select>
@@ -67,7 +94,7 @@ function AddTaskForm({ userRole, onAdded, onCancel }) {
         <label style={styles.label}>Role</label>
         <select style={styles.select} value={form.role}
           onChange={e => setForm(f => ({ ...f, role: e.target.value }))}>
-          {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
+          {ROLES.map(r => <option key={r.slug} value={r.slug}>{r.label}</option>)}
         </select>
       </div>
       <div style={styles.formRow}>
@@ -134,7 +161,7 @@ function TaskRow({ task, userRole, onUpdated, onDeleted }) {
         <td style={styles.td}>
           <select style={{ ...styles.select, fontSize: 12, padding: '3px 6px' }} value={form.role}
             onChange={e => setForm(f => ({ ...f, role: e.target.value }))}>
-            {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
+            {ROLES.map(r => <option key={r.slug} value={r.slug}>{r.label}</option>)}
           </select>
         </td>
         <td style={styles.td}>
@@ -161,8 +188,8 @@ function TaskRow({ task, userRole, onUpdated, onDeleted }) {
   return (
     <tr style={{ background: deleting ? '#fef2f2' : undefined }}>
       <td style={styles.td}><span style={styles.taskId}>{task.id}</span></td>
-      <td style={styles.td}><span style={styles.roleBadge}>{task.role}</span></td>
-      <td style={styles.td}>{task.task}</td>
+      <td style={styles.td}><span style={styles.roleBadge}>{primaryDisplayRole([task.role])}</span></td>
+      <td style={styles.td}>{task.task}{task.recurring && <span style={{ marginLeft: 6, fontSize: 11, color: '#94a3b8' }}>({task.recurring}{task.recurringCategory ? ` · ${task.recurringCategory}` : ''})</span>}</td>
       <td style={{ ...styles.td, textAlign: 'center' }}>
         {task.required
           ? <span style={styles.reqYes}>Required</span>
@@ -283,7 +310,7 @@ export default function SopGovernance({ user, onLogout }) {
         )}
 
         {/* Phase sections */}
-        {[1,2,3,4,5,6,7,8,9].map(ph => {
+        {PHASES.map(ph => {
           const phaseTasks = tasksByPhase[ph] || []
           const isOpen     = expandedPhase === ph || expandedPhase === null
           return (

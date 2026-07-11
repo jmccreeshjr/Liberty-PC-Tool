@@ -99,9 +99,11 @@ function resyncSopTasks(project) {
     const alreadyPassed = project.phase > masterTask.phase
     if (existing) {
       // Update mutable fields from master; preserve done state
-      existing.task     = masterTask.task
-      existing.required = masterTask.required
-      existing.role     = masterTask.role
+      existing.task              = masterTask.task
+      existing.required          = masterTask.required
+      existing.role              = masterTask.role
+      existing.recurring         = masterTask.recurring
+      existing.recurringCategory = masterTask.recurringCategory
       if (alreadyPassed && !existing.done) {
         existing.done        = true
         existing.completedBy = 'system (phase advance)'
@@ -118,8 +120,9 @@ function resyncSopTasks(project) {
       }
     }
   })
-  // Recalculate sopComplete and phaseReady for the current phase
-  const phaseTasks     = project.sopTasks.filter(t => t.phase === project.phase)
+  // Recalculate sopComplete and phaseReady for the current phase — recurring
+  // workstream tasks (phase 9 Safety/Billing) are ongoing and excluded from both.
+  const phaseTasks     = project.sopTasks.filter(t => t.phase === project.phase && !t.recurring)
   const donePhaseTasks = phaseTasks.filter(t => t.done)
   project.sopComplete  = phaseTasks.length > 0
     ? Math.round((donePhaseTasks.length / phaseTasks.length) * 100)
@@ -172,8 +175,9 @@ router.patch('/:id/tasks/:taskId', async (req, res) => {
     task.completedBy = req.body.done ? (req.body.completedBy || null) : null
     task.completedAt = req.body.done ? new Date() : null
 
-    // Recalculate sopComplete % for current phase
-    const phaseTasks     = project.sopTasks.filter(t => t.phase === project.phase)
+    // Recalculate sopComplete % for current phase — recurring workstream tasks
+    // (phase 9 Safety/Billing) are ongoing and excluded from both this and the gate.
+    const phaseTasks     = project.sopTasks.filter(t => t.phase === project.phase && !t.recurring)
     const donePhaseTasks = phaseTasks.filter(t => t.done)
     project.sopComplete  = phaseTasks.length > 0
       ? Math.round((donePhaseTasks.length / phaseTasks.length) * 100)
@@ -195,7 +199,9 @@ router.patch('/:id/advance', requirePcOrAdmin, async (req, res) => {
   try {
     const project = await Project.findById(req.params.id)
     if (!project) return res.status(404).json({ message: 'Project not found' })
-    if (project.phase >= 9) return res.status(400).json({ message: 'Project is already in the final phase.' })
+    if (project.lifecycle_status === 'archived') {
+      return res.status(400).json({ message: 'Project is already archived.' })
+    }
 
     const requiredIds = getRequiredTasksForPhase(project.phase).map(t => t.id)
     const incomplete  = project.sopTasks.filter(t => requiredIds.includes(t.id) && !t.done)
@@ -207,14 +213,27 @@ router.patch('/:id/advance', requirePcOrAdmin, async (req, res) => {
       })
     }
 
+    // Phase 11 (Lessons Learned) is the final phase — completing its required
+    // tasks archives the project instead of advancing to a nonexistent phase 12.
+    if (project.phase >= 11) {
+      project.lifecycle_status = 'archived'
+      await project.save()
+      return res.json(project)
+    }
+
     project.phase          = project.phase + 1
     project.sopComplete    = 0
     project.phaseReady     = false
     project.daysInPhase    = 0
     project.phaseStartDate = new Date()   // reset the clock for the new phase
 
-    // Recalculate sopComplete for the new phase
-    const newPhaseTasks     = project.sopTasks.filter(t => t.phase === project.phase)
+    // Phase 5 (Job Awarded) is where a pipeline pursuit becomes a live job.
+    if (project.phase === 5 && project.lifecycle_status === 'pipeline') {
+      project.lifecycle_status = 'job'
+    }
+
+    // Recalculate sopComplete for the new phase (recurring tasks excluded)
+    const newPhaseTasks     = project.sopTasks.filter(t => t.phase === project.phase && !t.recurring)
     const doneNewPhaseTasks = newPhaseTasks.filter(t => t.done)
     project.sopComplete     = newPhaseTasks.length > 0
       ? Math.round((doneNewPhaseTasks.length / newPhaseTasks.length) * 100)

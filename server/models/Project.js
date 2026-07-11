@@ -3,7 +3,11 @@ const mongoose = require('mongoose')
 const projectSchema = new mongoose.Schema({
   name: String,
   number: String,
-  phase: { type: Number, min: 1, max: 9 },
+  phase: { type: Number, min: 1, max: 11 },
+  // Phases 1-4 are pipeline pursuit; 'job' starts at phase 5 (award); 'lost' is a
+  // terminal state for not-awarded pursuits (not a phase); 'archived' is set once
+  // phase 11 (Lessons Learned) is completed.
+  lifecycle_status: { type: String, enum: ['pipeline', 'job', 'lost', 'archived'], default: 'pipeline' },
   status: { type: String, enum: ['On Track', 'At Risk', 'Overdue'] },
   contractValue: Number,
   billingPercent: Number,
@@ -28,7 +32,14 @@ const projectSchema = new mongoose.Schema({
     id: String,
     role: String,
     task: String,
-    done: Boolean
+    required: Boolean,
+    done: Boolean,
+    completedBy: String,
+    completedAt: Date,
+    // Recurring workstream tasks (phase 9 — Safety/Billing during Job Execution).
+    // Excluded from phase-gate required-task checks; rendered in their own sections.
+    recurring: { type: String, enum: ['daily', 'weekly', 'monthly', null], default: null },
+    recurringCategory: { type: String, enum: ['safety', 'billing', null], default: null },
   }]
 }, { timestamps: true })
 

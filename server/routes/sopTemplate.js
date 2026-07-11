@@ -143,14 +143,16 @@ async function applyTemplateTaskToAllProjects(template) {
     if (!exists) {
       const alreadyPassed = project.phase > template.phase
       project.sopTasks.push({
-        id:          template.id,
-        phase:       template.phase,
-        role:        template.role,
-        task:        template.task,
-        required:    template.required,
-        done:        alreadyPassed,
-        completedBy: alreadyPassed ? 'system (phase advance)' : null,
-        completedAt: alreadyPassed ? new Date() : null,
+        id:                template.id,
+        phase:             template.phase,
+        role:              template.role,
+        task:              template.task,
+        required:          template.required,
+        recurring:         template.recurring,
+        recurringCategory: template.recurringCategory,
+        done:              alreadyPassed,
+        completedBy:       alreadyPassed ? 'system (phase advance)' : null,
+        completedAt:       alreadyPassed ? new Date() : null,
       })
       recalcPhaseStats(project)
       await project.save()
@@ -164,9 +166,11 @@ async function propagateTemplateUpdate(template) {
   for (const project of projects) {
     const task = project.sopTasks.find(t => t.id === template.id)
     if (task) {
-      task.task     = template.task
-      task.required = template.required
-      task.role     = template.role
+      task.task              = template.task
+      task.required          = template.required
+      task.role              = template.role
+      task.recurring         = template.recurring
+      task.recurringCategory = template.recurringCategory
       recalcPhaseStats(project)
       await project.save()
     }
@@ -182,9 +186,11 @@ function resyncProjectFromTemplates(project, templates) {
     const existing     = existingMap[template.id]
     const alreadyPassed = project.phase > template.phase
     if (existing) {
-      existing.task     = template.task
-      existing.required = template.required
-      existing.role     = template.role
+      existing.task              = template.task
+      existing.required          = template.required
+      existing.role              = template.role
+      existing.recurring         = template.recurring
+      existing.recurringCategory = template.recurringCategory
       if (alreadyPassed && !existing.done) {
         existing.done        = true
         existing.completedBy = 'system (resync)'
@@ -193,22 +199,25 @@ function resyncProjectFromTemplates(project, templates) {
       return existing
     }
     return {
-      id:          template.id,
-      phase:       template.phase,
-      role:        template.role,
-      task:        template.task,
-      required:    template.required,
-      done:        alreadyPassed,
-      completedBy: alreadyPassed ? 'system (resync)' : null,
-      completedAt: alreadyPassed ? new Date() : null,
+      id:                template.id,
+      phase:             template.phase,
+      role:              template.role,
+      task:              template.task,
+      required:          template.required,
+      recurring:         template.recurring,
+      recurringCategory: template.recurringCategory,
+      done:              alreadyPassed,
+      completedBy:       alreadyPassed ? 'system (resync)' : null,
+      completedAt:       alreadyPassed ? new Date() : null,
     }
   })
   recalcPhaseStats(project)
 }
 
 // Recalculate sopComplete% and phaseReady for a project's current phase.
+// Recurring workstream tasks (phase 9 Safety/Billing) are ongoing and excluded.
 function recalcPhaseStats(project) {
-  const phaseTasks = project.sopTasks.filter(t => t.phase === project.phase)
+  const phaseTasks = project.sopTasks.filter(t => t.phase === project.phase && !t.recurring)
   const doneTasks  = phaseTasks.filter(t => t.done)
   project.sopComplete = phaseTasks.length > 0
     ? Math.round((doneTasks.length / phaseTasks.length) * 100)
