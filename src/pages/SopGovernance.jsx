@@ -40,7 +40,7 @@ function AddTaskForm({ userRole, onAdded, onCancel }) {
     setSaving(true)
     setError(null)
     try {
-      const result = await addSopTemplateTask({ ...form, addedBy: userRole }, userRole)
+      const result = await addSopTemplateTask({ ...form, addedBy: userRole })
       if (result.message) { setError(result.message); return }
       onAdded(result)
     } catch (err) {
@@ -105,7 +105,7 @@ function TaskRow({ task, userRole, onUpdated, onDeleted }) {
   async function handleSave() {
     setSaving(true)
     try {
-      const result = await updateSopTemplateTask(task.id, form, userRole)
+      const result = await updateSopTemplateTask(task.id, form)
       onUpdated(result)
       setEditing(false)
     } catch (err) {
@@ -119,7 +119,7 @@ function TaskRow({ task, userRole, onUpdated, onDeleted }) {
     if (!window.confirm(`Delete task "${task.task}"?\n\nThis will also remove it from all projects.`)) return
     setDeleting(true)
     try {
-      await deleteSopTemplateTask(task.id, userRole)
+      await deleteSopTemplateTask(task.id)
       onDeleted(task.id)
     } catch (err) {
       console.error(err)
@@ -198,7 +198,7 @@ export default function SopGovernance({ user, onLogout }) {
   useEffect(() => {
     if (!user) { navigate('/login'); return }
     if (!EDIT_ROLES.includes(userRole)) { navigate('/'); return }
-    getSopTemplate(userRole)
+    getSopTemplate()
       .then(data => { setTasks(Array.isArray(data) ? data : []); setLoading(false) })
       .catch(err => { setError(err.message); setLoading(false) })
   }, [])
@@ -228,7 +228,7 @@ export default function SopGovernance({ user, onLogout }) {
     setResyncing(true)
     setSyncMsg(null)
     try {
-      const result = await resyncAllFromTemplate(userRole)
+      const result = await resyncAllFromTemplate()
       setSyncMsg(result.message || 'Resync complete.')
       setTimeout(() => setSyncMsg(null), 5000)
     } catch (err) {

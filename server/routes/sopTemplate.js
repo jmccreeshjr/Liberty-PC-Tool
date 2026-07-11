@@ -6,20 +6,10 @@ const express = require('express')
 const router  = express.Router()
 const SopTemplate = require('../models/SopTemplate')
 const Project     = require('../models/Project')
+const requireRole  = require('../middleware/requireRole')
 const { SOP_TASKS } = require('../sopTasks')   // used only on initial seed
 
-// ─── Role guard helper ────────────────────────────────────────────────────────
-// Call this at the top of any mutating route.
-// In a future SSO build, decode the JWT here; for now, pass role in X-User-Role header.
-function requireEditRole(req, res) {
-  const role = req.headers['x-user-role'] || ''
-  const allowed = ['PC', 'Project Coordinator', 'Admin', 'Executive']
-  if (!allowed.includes(role)) {
-    res.status(403).json({ message: 'Only PC or Admin users may edit SOP tasks.' })
-    return false
-  }
-  return true
-}
+const requireEditRole = requireRole('pc', 'admin')
 
 // ─── Seed helper: populate SopTemplate from hardcoded sopTasks.js ─────────────
 // Safe to call repeatedly — skips IDs that already exist.
@@ -54,8 +44,7 @@ router.get('/', async (req, res) => {
 // Body: { phase, role, task, required, addedBy }
 // After adding, the task is applied to ALL existing projects.
 // If a project has already passed that phase → task is auto-marked complete.
-router.post('/', async (req, res) => {
-  if (!requireEditRole(req, res)) return
+router.post('/', requireEditRole, async (req, res) => {
   try {
     const { phase, role, task, required = true, addedBy = '' } = req.body
     if (!phase || !role || !task) {
@@ -84,8 +73,7 @@ router.post('/', async (req, res) => {
 // ─── PATCH /api/sop-template/:id  — edit a task ───────────────────────────────
 // Body: any subset of { role, task, required, order }
 // Updates the template record; propagates text/required changes to all projects.
-router.patch('/:id', async (req, res) => {
-  if (!requireEditRole(req, res)) return
+router.patch('/:id', requireEditRole, async (req, res) => {
   try {
     const allowed = ['role', 'task', 'required', 'order']
     const update  = {}
@@ -105,8 +93,7 @@ router.patch('/:id', async (req, res) => {
 
 // ─── DELETE /api/sop-template/:id  — remove a task ────────────────────────────
 // Removes from template; also removes from all project sopTasks arrays.
-router.delete('/:id', async (req, res) => {
-  if (!requireEditRole(req, res)) return
+router.delete('/:id', requireEditRole, async (req, res) => {
   try {
     const template = await SopTemplate.findOneAndDelete({ id: req.params.id })
     if (!template) return res.status(404).json({ message: 'Task not found' })
@@ -127,8 +114,7 @@ router.delete('/:id', async (req, res) => {
 
 // ─── POST /api/sop-template/resync-all  — push full template to all projects ──
 // Useful after importing or bulk-editing tasks.
-router.post('/resync-all', async (req, res) => {
-  if (!requireEditRole(req, res)) return
+router.post('/resync-all', requireEditRole, async (req, res) => {
   try {
     await seedIfEmpty()
     const templates = await SopTemplate.find().sort({ phase: 1, order: 1 }).lean()
