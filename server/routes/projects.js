@@ -1,7 +1,10 @@
 const express = require('express')
 const router = express.Router()
 const Project = require('../models/Project')
+const requireRole = require('../middleware/requireRole')
 const { getAllTasks, getRequiredTasksForPhase } = require('../sopTasks')
+
+const requirePcOrAdmin = requireRole('pc', 'admin')
 
 // Helper — compute live daysInPhase from phaseStartDate
 function computeDaysInPhase(project) {
@@ -188,7 +191,7 @@ router.patch('/:id/tasks/:taskId', async (req, res) => {
 })
 
 // PATCH advance project to the next phase
-router.patch('/:id/advance', async (req, res) => {
+router.patch('/:id/advance', requirePcOrAdmin, async (req, res) => {
   try {
     const project = await Project.findById(req.params.id)
     if (!project) return res.status(404).json({ message: 'Project not found' })

@@ -2,6 +2,9 @@
 const express = require('express')
 const router = express.Router()
 const AlertSettings = require('../models/AlertSettings')
+const requireRole = require('../middleware/requireRole')
+
+const requirePcOrAdmin = requireRole('pc', 'admin')
 
 // GET global alert settings — creates defaults on first access
 router.get('/', async (req, res) => {
@@ -17,7 +20,7 @@ router.get('/', async (req, res) => {
 })
 
 // PATCH update global alert settings
-router.patch('/', async (req, res) => {
+router.patch('/', requirePcOrAdmin, async (req, res) => {
   try {
     let settings = await AlertSettings.findOne()
     if (!settings) {

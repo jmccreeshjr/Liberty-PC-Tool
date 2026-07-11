@@ -1,4 +1,18 @@
-const API_URL = 'https://liberty-pc-tool-api.onrender.com/api'
+const API_URL = '/api'
+
+// ─── Auth ──────────────────────────────────────────────────────────────────────
+
+// Returns the current session's directory user ({ name, email, roles }), or null.
+export async function getMe() {
+  const res = await fetch(`${API_URL}/me`)
+  if (!res.ok) return null
+  return res.json()
+}
+
+export async function logout() {
+  const res = await fetch(`${API_URL}/auth/logout`, { method: 'POST' })
+  return res.json()
+}
 
 export async function getProjects() {
   const res = await fetch(`${API_URL}/projects`)
@@ -48,7 +62,7 @@ export async function updateTask(projectId, taskId, done, completedBy) {
   return res.json()
 }
 
-// Advance a project to the next phase (PC only, phase gate enforced on server)
+// Advance a project to the next phase (PC/Admin only, enforced server-side)
 export async function advancePhase(projectId) {
   const res = await fetch(`${API_URL}/projects/${projectId}/advance`, {
     method: 'PATCH',
@@ -92,7 +106,7 @@ export async function updateActionItem(id, data) {
   return res.json()
 }
 
-// Delete an action item (PC only — enforced client-side)
+// Delete an action item (PC/Admin only, enforced server-side)
 export async function deleteActionItem(id) {
   const res = await fetch(`${API_URL}/action-items/${id}`, {
     method: 'DELETE',
@@ -183,21 +197,20 @@ export async function resyncAllProjectTasks() {
 }
 
 // ─── SOP Template (Governance) ────────────────────────────────────────────────
+// Edit/delete routes are PC/Admin only, enforced server-side via the session.
 
 // Get all SOP template tasks
-export async function getSopTemplate(userRole) {
-  const res = await fetch(`${API_URL}/sop-template`, {
-    headers: { 'x-user-role': userRole || '' },
-  })
+export async function getSopTemplate() {
+  const res = await fetch(`${API_URL}/sop-template`)
   return res.json()
 }
 
 // Add a new SOP task to the template (and propagate to all projects)
 // data: { phase, role, task, required, addedBy }
-export async function addSopTemplateTask(data, userRole) {
+export async function addSopTemplateTask(data) {
   const res = await fetch(`${API_URL}/sop-template`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-user-role': userRole || '' },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   })
   return res.json()
@@ -205,34 +218,34 @@ export async function addSopTemplateTask(data, userRole) {
 
 // Edit a SOP template task
 // data: any subset of { role, task, required, order }
-export async function updateSopTemplateTask(taskId, data, userRole) {
+export async function updateSopTemplateTask(taskId, data) {
   const res = await fetch(`${API_URL}/sop-template/${taskId}`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', 'x-user-role': userRole || '' },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   })
   return res.json()
 }
 
 // Delete a SOP template task (removes from all projects too)
-export async function deleteSopTemplateTask(taskId, userRole) {
+export async function deleteSopTemplateTask(taskId) {
   const res = await fetch(`${API_URL}/sop-template/${taskId}`, {
     method: 'DELETE',
-    headers: { 'x-user-role': userRole || '' },
   })
   return res.json()
 }
 
 // Push full SOP template to all projects (resync everything)
-export async function resyncAllFromTemplate(userRole) {
+export async function resyncAllFromTemplate() {
   const res = await fetch(`${API_URL}/sop-template/resync-all`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-user-role': userRole || '' },
+    headers: { 'Content-Type': 'application/json' },
   })
   return res.json()
 }
 
 // ─── Feedback / Ideas ─────────────────────────────────────────────────────────
+// Admin-only routes are enforced server-side via the session.
 
 export async function submitFeedback(data) {
   const res = await fetch(`${API_URL}/feedback`, {
@@ -243,26 +256,23 @@ export async function submitFeedback(data) {
   return res.json()
 }
 
-export async function getFeedback(userRole) {
-  const res = await fetch(`${API_URL}/feedback`, {
-    headers: { 'x-user-role': userRole || '' },
-  })
+export async function getFeedback() {
+  const res = await fetch(`${API_URL}/feedback`)
   return res.json()
 }
 
-export async function updateFeedback(id, data, userRole) {
+export async function updateFeedback(id, data) {
   const res = await fetch(`${API_URL}/feedback/${id}`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', 'x-user-role': userRole || '' },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   })
   return res.json()
 }
 
-export async function deleteFeedback(id, userRole) {
+export async function deleteFeedback(id) {
   const res = await fetch(`${API_URL}/feedback/${id}`, {
     method: 'DELETE',
-    headers: { 'x-user-role': userRole || '' },
   })
   return res.json()
 }

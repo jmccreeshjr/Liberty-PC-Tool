@@ -1,6 +1,9 @@
 const express = require('express')
 const router = express.Router()
 const ActionItem = require('../models/ActionItem')
+const requireRole = require('../middleware/requireRole')
+
+const requirePcOrAdmin = requireRole('pc', 'admin')
 
 // GET all action items
 // Optional query params:
@@ -64,8 +67,8 @@ router.patch('/:id', async (req, res) => {
   }
 })
 
-// DELETE action item (PC only — enforced client-side)
-router.delete('/:id', async (req, res) => {
+// DELETE action item (PC/Admin only)
+router.delete('/:id', requirePcOrAdmin, async (req, res) => {
   try {
     const item = await ActionItem.findByIdAndDelete(req.params.id)
     if (!item) return res.status(404).json({ message: 'Action item not found' })

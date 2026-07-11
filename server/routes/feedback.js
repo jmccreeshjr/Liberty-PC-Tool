@@ -2,8 +2,9 @@ const express  = require('express')
 const router   = express.Router()
 const Feedback = require('../models/Feedback')
 const nodemailer = require('nodemailer')
+const requireRole = require('../middleware/requireRole')
 
-const ADMIN_ROLES = ['Project Coordinator', 'PC', 'Executive', 'Admin']
+const requireAdmin = requireRole('admin')
 
 // Build a nodemailer transporter if env vars are set
 function getTransporter() {
@@ -65,9 +66,7 @@ router.post('/', async (req, res) => {
 
 // ── GET /api/feedback ──────────────────────────────────────────────────────────
 // Get all feedback (admin roles only)
-router.get('/', async (req, res) => {
-  const role = req.headers['x-user-role'] || ''
-  if (!ADMIN_ROLES.includes(role)) return res.status(403).json({ message: 'Access denied' })
+router.get('/', requireAdmin, async (req, res) => {
   try {
     const docs = await Feedback.find().sort({ createdAt: -1 })
     res.json(docs)
@@ -78,9 +77,7 @@ router.get('/', async (req, res) => {
 
 // ── PATCH /api/feedback/:id ───────────────────────────────────────────────────
 // Update status / admin note (admin roles only)
-router.patch('/:id', async (req, res) => {
-  const role = req.headers['x-user-role'] || ''
-  if (!ADMIN_ROLES.includes(role)) return res.status(403).json({ message: 'Access denied' })
+router.patch('/:id', requireAdmin, async (req, res) => {
   try {
     const { status, adminNote } = req.body
     const update = {}
@@ -95,9 +92,7 @@ router.patch('/:id', async (req, res) => {
 })
 
 // ── DELETE /api/feedback/:id ──────────────────────────────────────────────────
-router.delete('/:id', async (req, res) => {
-  const role = req.headers['x-user-role'] || ''
-  if (!ADMIN_ROLES.includes(role)) return res.status(403).json({ message: 'Access denied' })
+router.delete('/:id', requireAdmin, async (req, res) => {
   try {
     await Feedback.findByIdAndDelete(req.params.id)
     res.json({ ok: true })

@@ -31,7 +31,9 @@ const PRIORITY_STYLE = {
   'Critical':     { bg: '#fee2e2', text: '#dc2626' },
 }
 
-const ADMIN_ROLES = ['Project Coordinator', 'Executive', 'Admin']
+// Matches the server's feedback admin gate (directory role 'admin', which
+// maps to 'Executive' — see src/utils/directoryRole.js).
+const ADMIN_ROLES = ['Executive']
 
 const BLANK_FORM = { title: '', category: 'Feature Idea', description: '', priority: 'Nice to Have' }
 
@@ -55,7 +57,7 @@ export default function Ideas({ user, onLogout }) {
 
   const loadItems = () => {
     setLoadingItems(true)
-    getFeedback(user?.role)
+    getFeedback()
       .then(data => setItems(Array.isArray(data) ? data : []))
       .catch(() => setItems([]))
       .finally(() => setLoadingItems(false))
@@ -87,7 +89,7 @@ export default function Ideas({ user, onLogout }) {
   const handleStatusChange = async (item, status) => {
     setUpdatingId(item._id)
     try {
-      const updated = await updateFeedback(item._id, { status }, user?.role)
+      const updated = await updateFeedback(item._id, { status })
       setItems(prev => prev.map(i => i._id === item._id ? updated : i))
     } catch (err) { console.error(err) }
     finally { setUpdatingId(null) }
@@ -96,7 +98,7 @@ export default function Ideas({ user, onLogout }) {
   const handleNoteSave = async (item) => {
     setUpdatingId(item._id)
     try {
-      const updated = await updateFeedback(item._id, { adminNote: noteEdit[item._id] ?? item.adminNote }, user?.role)
+      const updated = await updateFeedback(item._id, { adminNote: noteEdit[item._id] ?? item.adminNote })
       setItems(prev => prev.map(i => i._id === item._id ? updated : i))
       setNoteEdit(prev => { const n = { ...prev }; delete n[item._id]; return n })
     } catch (err) { console.error(err) }
@@ -107,7 +109,7 @@ export default function Ideas({ user, onLogout }) {
     if (!window.confirm(`Delete "${item.title}"?`)) return
     setDeletingId(item._id)
     try {
-      await deleteFeedback(item._id, user?.role)
+      await deleteFeedback(item._id)
       setItems(prev => prev.filter(i => i._id !== item._id))
     } catch (err) { console.error(err) }
     finally { setDeletingId(null) }
