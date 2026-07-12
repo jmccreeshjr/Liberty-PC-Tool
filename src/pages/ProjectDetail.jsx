@@ -134,16 +134,16 @@ export default function ProjectDetail({ user, onLogout }) {
   }
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#f0f2f5' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#f1f5f9' }}>
       <div className="text-gray-500 text-lg">Loading project...</div>
     </div>
   )
 
   if (error || !project) return (
-    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#f0f2f5' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#f1f5f9' }}>
       <div className="text-center">
         <p className="text-gray-500 text-lg">{error || 'Project not found.'}</p>
-        <button onClick={() => navigate('/dashboard')} className="mt-4 px-4 py-2 rounded-lg text-white text-sm" style={{ backgroundColor: '#1a2b4a' }}>
+        <button onClick={() => navigate('/dashboard')} className="mt-4 px-4 py-2 rounded-lg text-white text-sm" style={{ backgroundColor: '#0f172a' }}>
           Back to Dashboard
         </button>
       </div>
@@ -165,10 +165,10 @@ export default function ProjectDetail({ user, onLogout }) {
 
   return (
     <PageShell user={user} onLogout={onLogout}>
-    <div className="min-h-screen" style={{ backgroundColor: '#f0f2f5' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#f1f5f9' }}>
 
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a' }} className="px-6 py-3 flex items-center gap-3">
+      <header style={{ backgroundColor: '#0f172a' }} className="px-6 py-3 flex items-center gap-3">
         <button onClick={() => navigate('/dashboard')} className="text-blue-300 text-sm hover:text-white transition">
           ← Dashboard
         </button>
@@ -369,7 +369,7 @@ export default function ProjectDetail({ user, onLogout }) {
               <h3 className="font-bold text-gray-900 mb-3">Quick Actions</h3>
               <div className="space-y-2">
                 {[
-                  { label: '+ Create Action Item', color: '#1a2b4a' },
+                  { label: '+ Create Action Item', color: '#0f172a' },
                   { label: '↗ Open OneDrive Folder', color: '#0369a1' },
                   { label: '↗ Open in Procore', color: '#ea580c' },
                 ].map(({ label, color }) => (

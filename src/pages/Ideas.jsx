@@ -120,10 +120,10 @@ export default function Ideas({ user, onLogout }) {
 
   return (
     <PageShell user={user} onLogout={onLogout}>
-      <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
+      <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9' }}>
 
         {/* Header */}
-        <header style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <header style={{ backgroundColor: '#0f172a', padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ color: 'white', fontWeight: 700, fontSize: 16 }}>💡 Ideas &amp; Feedback</span>
           {isAdmin && newCount > 0 && (
             <span style={{ backgroundColor: '#ef4444', color: 'white', fontSize: 11, fontWeight: 700, padding: '2px 10px', borderRadius: 999 }}>
@@ -145,8 +145,8 @@ export default function Ideas({ user, onLogout }) {
                 style={{
                   padding: '12px 16px', fontSize: 13, fontWeight: 600,
                   border: 'none', background: 'none', cursor: 'pointer',
-                  borderBottom: activeTab === tab.key ? '2px solid #1a2b4a' : '2px solid transparent',
-                  color: activeTab === tab.key ? '#1a2b4a' : '#6b7280',
+                  borderBottom: activeTab === tab.key ? '2px solid #0f172a' : '2px solid transparent',
+                  color: activeTab === tab.key ? '#0f172a' : '#6b7280',
                   marginBottom: -1,
                 }}
               >
@@ -183,7 +183,7 @@ export default function Ideas({ user, onLogout }) {
                   <p style={{ margin: '0 0 24px', color: '#6b7280', fontSize: 14 }}>Your submission has been saved and the team has been notified.</p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    style={{ padding: '10px 24px', borderRadius: 8, border: 'none', backgroundColor: '#1a2b4a', color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
+                    style={{ padding: '10px 24px', borderRadius: 8, border: 'none', backgroundColor: '#0f172a', color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
                   >
                     Submit Another
                   </button>
@@ -203,8 +203,8 @@ export default function Ideas({ user, onLogout }) {
                             onClick={() => setForm(f => ({ ...f, category: cat }))}
                             style={{
                               padding: '6px 12px', borderRadius: 20, fontSize: 12, fontWeight: 600,
-                              border: `2px solid ${form.category === cat ? '#1a2b4a' : '#e5e7eb'}`,
-                              backgroundColor: form.category === cat ? '#1a2b4a' : 'white',
+                              border: `2px solid ${form.category === cat ? '#0f172a' : '#e5e7eb'}`,
+                              backgroundColor: form.category === cat ? '#0f172a' : 'white',
                               color: form.category === cat ? 'white' : '#6b7280',
                               cursor: 'pointer', transition: 'all 0.15s',
                             }}
@@ -270,7 +270,7 @@ export default function Ideas({ user, onLogout }) {
                       disabled={saving || !form.title.trim() || !form.description.trim()}
                       style={{
                         padding: '10px 28px', borderRadius: 8, border: 'none',
-                        backgroundColor: saving ? '#94a3b8' : '#1a2b4a',
+                        backgroundColor: saving ? '#94a3b8' : '#0f172a',
                         color: 'white', fontSize: 14, fontWeight: 700, cursor: saving ? 'default' : 'pointer',
                         transition: 'background 0.15s',
                       }}
@@ -294,7 +294,7 @@ export default function Ideas({ user, onLogout }) {
                     onClick={() => setStatusFilter(s)}
                     style={{
                       padding: '6px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600, border: 'none', cursor: 'pointer',
-                      backgroundColor: statusFilter === s ? '#1a2b4a' : 'white',
+                      backgroundColor: statusFilter === s ? '#0f172a' : 'white',
                       color: statusFilter === s ? 'white' : '#6b7280',
                       boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                     }}
@@ -392,7 +392,7 @@ export default function Ideas({ user, onLogout }) {
                                   <button
                                     onClick={() => handleNoteSave(item)}
                                     disabled={isUpdating}
-                                    style={{ padding: '5px 14px', borderRadius: 6, border: 'none', backgroundColor: '#1a2b4a', color: 'white', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                                    style={{ padding: '5px 14px', borderRadius: 6, border: 'none', backgroundColor: '#0f172a', color: 'white', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                                   >
                                     Save Note
                                   </button>

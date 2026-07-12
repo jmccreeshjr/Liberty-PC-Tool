@@ -99,17 +99,17 @@ export default function Settings({ user, onLogout }) {
   }
 
   if (!isPC) return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f0f2f5' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9' }}>
       <p style={{ color: '#6b7280' }}>Access restricted to Project Coordinator and Executive roles.</p>
     </div>
   )
 
   return (
     <PageShell user={user} onLogout={onLogout}>
-    <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9' }}>
 
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <header style={{ backgroundColor: '#0f172a', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <span style={{ color: 'white', fontWeight: '700', fontSize: '16px' }}>⚙️ Alert Settings</span>
       </header>
 
@@ -125,8 +125,8 @@ export default function Settings({ user, onLogout }) {
             <button key={tab.key} onClick={() => setActiveTab(tab.key)}
               style={{
                 padding: '12px 20px', fontSize: '14px', fontWeight: '600', border: 'none', background: 'none', cursor: 'pointer', marginBottom: '-1px',
-                borderBottom: activeTab === tab.key ? '2px solid #1a2b4a' : '2px solid transparent',
-                color: activeTab === tab.key ? '#1a2b4a' : '#6b7280',
+                borderBottom: activeTab === tab.key ? '2px solid #0f172a' : '2px solid transparent',
+                color: activeTab === tab.key ? '#0f172a' : '#6b7280',
               }}>
               {tab.label}
             </button>
@@ -166,7 +166,7 @@ export default function Settings({ user, onLogout }) {
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <button type="submit" disabled={globalSaving}
-                    style={{ padding: '10px 24px', borderRadius: '8px', border: 'none', backgroundColor: '#1a2b4a', color: 'white', fontSize: '14px', fontWeight: '600', cursor: 'pointer' }}>
+                    style={{ padding: '10px 24px', borderRadius: '8px', border: 'none', backgroundColor: '#0f172a', color: 'white', fontSize: '14px', fontWeight: '600', cursor: 'pointer' }}>
                     {globalSaving ? 'Saving...' : 'Save Global Settings'}
                   </button>
                   {globalSaved && <span style={{ fontSize: '13px', color: '#16a34a', fontWeight: '600' }}>✓ Saved</span>}
@@ -234,7 +234,7 @@ export default function Settings({ user, onLogout }) {
                             <button
                               onClick={() => handleOverrideSave(project._id)}
                               disabled={overrideSaving === project._id}
-                              style={{ padding: '8px 18px', borderRadius: '6px', border: 'none', backgroundColor: '#1a2b4a', color: 'white', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}>
+                              style={{ padding: '8px 18px', borderRadius: '6px', border: 'none', backgroundColor: '#0f172a', color: 'white', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}>
                               {overrideSaving === project._id ? 'Saving...' : 'Save Overrides'}
                             </button>
                             <button onClick={() => setExpandedProject(null)}

@@ -46,7 +46,7 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
   return (
     <div style={{
       width: '100%', height: '100%', minHeight: '100vh',
-      backgroundColor: '#1a2b4a',
+      backgroundColor: '#0f172a',
       display: 'flex', flexDirection: 'column',
       overflow: 'hidden',
     }}>
@@ -61,12 +61,12 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
           <div style={{ backgroundColor: 'white', borderRadius: 6, width: 30, height: 30, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <span style={{ fontWeight: 900, fontSize: 13, color: '#1a2b4a' }}>L</span>
+            <span style={{ fontWeight: 900, fontSize: 13, color: '#0f172a' }}>L</span>
           </div>
           {!collapsed && (
             <div style={{ overflow: 'hidden' }}>
               <div style={{ color: 'white', fontWeight: 'bold', fontSize: 12, lineHeight: 1, whiteSpace: 'nowrap' }}>LIBERTY</div>
-              <div style={{ color: '#93c5fd', fontSize: 10, lineHeight: 1.4, whiteSpace: 'nowrap' }}>INTEGRATED SOLUTIONS</div>
+              <div style={{ color: '#94a3b8', fontSize: 10, lineHeight: 1.4, whiteSpace: 'nowrap' }}>INTEGRATED SOLUTIONS</div>
             </div>
           )}
         </div>
@@ -95,10 +95,10 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
                 gap: collapsed ? 0 : 10,
                 justifyContent: collapsed ? 'center' : 'flex-start',
                 padding: collapsed ? '13px 0' : '10px 16px',
-                background: active ? 'rgba(255,255,255,0.1)' : 'none',
+                background: active ? '#1e3a5f' : 'none',
                 border: 'none', cursor: 'pointer',
                 ...activeBorder(active),
-                color: active ? 'white' : '#93c5fd',
+                color: active ? 'white' : '#94a3b8',
                 fontSize: 13, fontWeight: active ? 600 : 400,
                 transition: 'background 0.15s',
                 textAlign: 'left',
@@ -164,7 +164,7 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
             justifyContent: collapsed ? 'center' : 'flex-start',
             gap: 8, padding: collapsed ? '7px 0' : '5px 0',
             background: 'none', border: 'none', cursor: 'pointer',
-            color: '#93c5fd', fontSize: 11,
+            color: '#94a3b8', fontSize: 11,
           }}
         >
           <span style={{ fontSize: 14 }}>🚪</span>

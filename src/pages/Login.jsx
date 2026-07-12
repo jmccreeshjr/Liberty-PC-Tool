@@ -22,19 +22,19 @@ export default function Login() {
   const ssoError = params.get('sso')
 
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#f0f2f5' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#f1f5f9' }}>
       <div className="bg-white rounded-2xl shadow-xl p-10 w-full max-w-md">
         <div className="flex flex-col items-center mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div style={{ backgroundColor: '#1a2b4a' }} className="w-12 h-12 rounded-lg flex items-center justify-center">
+            <div style={{ backgroundColor: '#0f172a' }} className="w-12 h-12 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">L</span>
             </div>
             <div>
-              <div className="font-bold text-xl" style={{ color: '#1a2b4a' }}>LIBERTY</div>
+              <div className="font-bold text-xl" style={{ color: '#0f172a' }}>LIBERTY</div>
               <div className="text-xs text-gray-500">INTEGRATED SOLUTIONS</div>
             </div>
           </div>
-          <h1 className="text-2xl font-bold mt-4" style={{ color: '#1a2b4a' }}>PC Lifecycle Board</h1>
+          <h1 className="text-2xl font-bold mt-4" style={{ color: '#0f172a' }}>PC Lifecycle Board</h1>
           <p className="text-gray-500 text-sm mt-1">Project Coordinator Portal</p>
         </div>
 
@@ -47,7 +47,7 @@ export default function Login() {
         <a
           href="/auth/login"
           className="w-full flex items-center justify-center gap-3 py-3 rounded-lg font-semibold text-sm border border-gray-300 hover:bg-gray-50"
-          style={{ color: '#1a2b4a' }}
+          style={{ color: '#0f172a' }}
         >
           <MicrosoftLogo />
           Sign in with Microsoft
