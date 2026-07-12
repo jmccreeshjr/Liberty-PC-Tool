@@ -5,9 +5,13 @@ import AddProjectModal from '../components/AddProjectModal'
 import PageShell from '../components/PageShell'
 
 const PHASE_COLORS = {
-  1: '#64748b', 2: '#3b82f6', 3: '#8b5cf6',
-  4: '#f97316', 5: '#10b981', 6: '#ef4444',
-  7: '#22c55e', 8: '#f59e0b', 9: '#6b7280'
+  1: '#64748b', 2: '#3b82f6', 3: '#6366f1', 4: '#8b5cf6',
+  5: '#10b981', 6: '#14b8a6', 7: '#f97316', 8: '#eab308',
+  9: '#22c55e', 10: '#f59e0b', 11: '#6b7280',
+}
+
+const LIFECYCLE_COLORS = {
+  pipeline: '#3730a3', job: '#1d4ed8', lost: '#dc2626', archived: '#475569',
 }
 
 const STATUS_COLORS = {
@@ -18,7 +22,7 @@ const STATUS_COLORS = {
 
 export default function Dashboard({ user, onLogout }) {
   const navigate = useNavigate()
-  const [filter, setFilter] = useState('All')
+  const [filter, setFilter] = useState('Job')
   const [search, setSearch] = useState('')
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
@@ -33,17 +37,19 @@ export default function Dashboard({ user, onLogout }) {
       .catch(() => setLoading(false))
   }, [])
 
-  const filters = ['All', 'On Track', 'At Risk', 'Overdue', 'Phase 1-3', 'Phase 4-6', 'Phase 7-9']
+  // Dashboard defaults to live jobs (lifecycle_status: 'job'). Pipeline pursuits
+  // (phases 1-4), lost bids, and archived jobs are only shown behind their own filter.
+  const filters = ['Job', 'Pipeline', 'Lost', 'Archived', 'On Track', 'At Risk', 'Overdue']
 
   const filtered = projects.filter(p => {
     const matchSearch = p.name?.toLowerCase().includes(search.toLowerCase()) ||
       p.number?.toLowerCase().includes(search.toLowerCase())
-    if (filter === 'All') return matchSearch
+    if (filter === 'Job')      return matchSearch && p.lifecycle_status === 'job'
+    if (filter === 'Pipeline') return matchSearch && p.lifecycle_status === 'pipeline'
+    if (filter === 'Lost')     return matchSearch && p.lifecycle_status === 'lost'
+    if (filter === 'Archived') return matchSearch && p.lifecycle_status === 'archived'
     if (filter === 'On Track' || filter === 'At Risk' || filter === 'Overdue')
       return matchSearch && p.status === filter
-    if (filter === 'Phase 1-3') return matchSearch && p.phase >= 1 && p.phase <= 3
-    if (filter === 'Phase 4-6') return matchSearch && p.phase >= 4 && p.phase <= 6
-    if (filter === 'Phase 7-9') return matchSearch && p.phase >= 7 && p.phase <= 9
     return matchSearch
   })
 
@@ -110,6 +116,7 @@ export default function Dashboard({ user, onLogout }) {
                 <h3 style={{ margin: '0 0 12px', fontSize: '16px', color: '#1a2b4a' }}>{project.name}</h3>
                 <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
                   <span style={{ backgroundColor: PHASE_COLORS[project.phase], color: 'white', borderRadius: '4px', padding: '2px 8px', fontSize: '12px' }}>Phase {project.phase}</span>
+                  <span style={{ backgroundColor: LIFECYCLE_COLORS[project.lifecycle_status] || LIFECYCLE_COLORS.pipeline, color: 'white', borderRadius: '4px', padding: '2px 8px', fontSize: '12px', textTransform: 'capitalize' }}>{project.lifecycle_status || 'pipeline'}</span>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '13px', color: '#374151' }}>
                   <div>Contract: <strong>${(project.contractValue || 0).toLocaleString()}</strong></div>

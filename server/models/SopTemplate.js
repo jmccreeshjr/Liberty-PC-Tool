@@ -7,11 +7,15 @@ const mongoose = require('mongoose')
 
 const sopTemplateSchema = new mongoose.Schema({
   id:       { type: String, required: true, unique: true },  // e.g. '5-3', 'NEW-1234'
-  phase:    { type: Number, required: true, min: 1, max: 9 },
-  role:     { type: String, required: true },
+  phase:    { type: Number, required: true, min: 1, max: 11 },
+  role:     { type: String, required: true },  // directory role slug, e.g. 'pc', 'pm'
   task:     { type: String, required: true },
   required: { type: Boolean, default: true },
   order:    { type: Number, default: 0 },       // display sort order within phase
+  // Recurring workstream tasks (phase 9 — Safety/Billing during Job Execution).
+  // Excluded from phase-gate required-task checks; rendered in their own sections.
+  recurring:         { type: String, enum: ['daily', 'weekly', 'monthly', null], default: null },
+  recurringCategory: { type: String, enum: ['safety', 'billing', null], default: null },
   addedAt:  { type: Date, default: Date.now },
   addedBy:  { type: String, default: '' },
 }, { timestamps: true })
