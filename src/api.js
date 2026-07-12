@@ -62,6 +62,12 @@ export async function updateTask(projectId, taskId, done, completedBy) {
   return res.json()
 }
 
+// Get a project's timeline (calendar/board events + PC tool notes), newest first
+export async function getProjectTimeline(projectId) {
+  const res = await fetch(`${API_URL}/projects/${projectId}/timeline`)
+  return res.json()
+}
+
 // Advance a project to the next phase (PC/Admin only, enforced server-side)
 export async function advancePhase(projectId) {
   const res = await fetch(`${API_URL}/projects/${projectId}/advance`, {

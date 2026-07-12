@@ -1,6 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const Project = require('../models/Project')
+const TimelineEntry = require('../models/TimelineEntry')
 const requireRole = require('../middleware/requireRole')
 const { getAllTasks, getRequiredTasksForPhase } = require('../sopTasks')
 
@@ -35,6 +36,16 @@ router.get('/:id', async (req, res) => {
     const project = await Project.findById(req.params.id)
     if (!project) return res.status(404).json({ message: 'Project not found' })
     res.json(withLiveDays(project))
+  } catch (err) {
+    res.status(500).json({ message: err.message })
+  }
+})
+
+// GET a project's timeline — newest first (calendar/board events + PC tool notes)
+router.get('/:id/timeline', async (req, res) => {
+  try {
+    const entries = await TimelineEntry.find({ project_id: req.params.id }).sort({ at: -1 })
+    res.json(entries)
   } catch (err) {
     res.status(500).json({ message: err.message })
   }

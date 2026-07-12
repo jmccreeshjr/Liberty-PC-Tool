@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { getProject, updateTask, advancePhase } from '../api'
+import { getProject, updateTask, advancePhase, getProjectTimeline } from '../api'
 import { primaryDisplayRole } from '../utils/directoryRole'
 import PageShell from '../components/PageShell'
 
@@ -89,6 +89,7 @@ export default function ProjectDetail({ user, onLogout }) {
   const [error, setError] = useState('')
   const [advancing, setAdvancing] = useState(false)
   const [advanceMsg, setAdvanceMsg] = useState(null)
+  const [timeline, setTimeline] = useState([])
 
   function loadProject() {
     getProject(id)
@@ -104,6 +105,7 @@ export default function ProjectDetail({ user, onLogout }) {
         setError('Failed to load project. Check your connection.')
         setLoading(false)
       })
+    getProjectTimeline(id).then(data => setTimeline(Array.isArray(data) ? data : [])).catch(() => {})
   }
 
   useEffect(() => { loadProject() }, [id])
@@ -200,6 +202,7 @@ export default function ProjectDetail({ user, onLogout }) {
             </div>
             <div className="flex gap-3 flex-wrap items-start">
               {[
+                ...(project.job_number ? [{ label: 'Job #', value: project.job_number }] : []),
                 { label: 'Contract Value', value: project.contractValue ? `$${Number(project.contractValue).toLocaleString()}` : '--' },
                 { label: 'Billed',         value: project.billingPercent != null ? `${project.billingPercent}%` : '--' },
                 { label: 'Start Date',     value: project.startDate || '--' },
@@ -343,6 +346,23 @@ export default function ProjectDetail({ user, onLogout }) {
                 </div>
               ))}
             </div>
+
+            {/* Timeline */}
+            {timeline.length > 0 && (
+              <div className="bg-white rounded-xl shadow-sm p-5">
+                <h3 className="font-bold text-gray-900 mb-3">Timeline</h3>
+                <div className="space-y-3 max-h-80 overflow-y-auto">
+                  {timeline.map(entry => (
+                    <div key={entry._id} className="border-l-2 pl-3" style={{ borderColor: '#e5e7eb' }}>
+                      <p className="text-xs text-gray-700">{entry.text}</p>
+                      <p className="text-[11px] text-gray-400 mt-0.5">
+                        {new Date(entry.at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Quick Actions */}
             <div className="bg-white rounded-xl shadow-sm p-5">
