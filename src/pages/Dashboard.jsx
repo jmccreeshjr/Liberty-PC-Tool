@@ -55,25 +55,25 @@ export default function Dashboard({ user, onLogout }) {
 
   return (
     <PageShell user={user} onLogout={onLogout}>
-    <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9' }}>
       {/* Header */}
-      <div style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ backgroundColor: '#0f172a', padding: '14px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h1 style={{ color: 'white', fontSize: '20px', fontWeight: 'bold', margin: 0 }}>PC Lifecycle Board</h1>
-          <p style={{ color: '#93c5fd', fontSize: '12px', margin: 0 }}>Liberty Integrated Solutions</p>
+          <p style={{ color: '#94a3b8', fontSize: '12px', margin: 0 }}>Liberty Integrated Solutions</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span style={{ color: '#93c5fd', fontSize: '13px' }}>{user?.name}</span>
+          <span style={{ color: '#94a3b8', fontSize: '13px' }}>{user?.name}</span>
           <button onClick={() => setShowAddModal(true)} style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '6px', padding: '6px 16px', cursor: 'pointer', fontWeight: 600, fontSize: '13px' }}>+ New Project</button>
         </div>
       </div>
 
       {/* Live Bar */}
       <div style={{ backgroundColor: '#1e3a5f', padding: '8px 24px', display: 'flex', gap: '32px' }}>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>Total Projects: <strong style={{ color: 'white' }}>{projects.length}</strong></span>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>On Track: <strong style={{ color: '#10b981' }}>{projects.filter(p => p.status === 'On Track').length}</strong></span>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>At Risk: <strong style={{ color: '#f59e0b' }}>{projects.filter(p => p.status === 'At Risk').length}</strong></span>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>Overdue: <strong style={{ color: '#ef4444' }}>{projects.filter(p => p.status === 'Overdue').length}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>Total Projects: <strong style={{ color: 'white' }}>{projects.length}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>On Track: <strong style={{ color: '#10b981' }}>{projects.filter(p => p.status === 'On Track').length}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>At Risk: <strong style={{ color: '#f59e0b' }}>{projects.filter(p => p.status === 'At Risk').length}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>Overdue: <strong style={{ color: '#ef4444' }}>{projects.filter(p => p.status === 'Overdue').length}</strong></span>
       </div>
 
       {/* Main Content */}
@@ -89,7 +89,7 @@ export default function Dashboard({ user, onLogout }) {
           {filters.map(f => (
             <button key={f} onClick={() => setFilter(f)}
               style={{ padding: '8px 14px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontSize: '13px',
-                backgroundColor: filter === f ? '#1a2b4a' : 'white',
+                backgroundColor: filter === f ? '#0f172a' : 'white',
                 color: filter === f ? 'white' : '#374151' }}>
               {f}
             </button>
@@ -113,7 +113,7 @@ export default function Dashboard({ user, onLogout }) {
                   <span style={{ fontSize: '12px', color: '#6b7280' }}>{project.number}</span>
                   <span style={{ fontSize: '12px', fontWeight: 'bold', color: STATUS_COLORS[project.status] }}>{project.status}</span>
                 </div>
-                <h3 style={{ margin: '0 0 12px', fontSize: '16px', color: '#1a2b4a' }}>{project.name}</h3>
+                <h3 style={{ margin: '0 0 12px', fontSize: '16px', color: '#0f172a' }}>{project.name}</h3>
                 <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
                   <span style={{ backgroundColor: PHASE_COLORS[project.phase], color: 'white', borderRadius: '4px', padding: '2px 8px', fontSize: '12px' }}>Phase {project.phase}</span>
                   <span style={{ backgroundColor: LIFECYCLE_COLORS[project.lifecycle_status] || LIFECYCLE_COLORS.pipeline, color: 'white', borderRadius: '4px', padding: '2px 8px', fontSize: '12px', textTransform: 'capitalize' }}>{project.lifecycle_status || 'pipeline'}</span>

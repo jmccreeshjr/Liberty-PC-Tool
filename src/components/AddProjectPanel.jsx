@@ -124,14 +124,14 @@ export default function AddProjectPanel({ onClose, onSaved }) {
       }}>
 
         {/* Panel Header */}
-        <div style={{ backgroundColor: '#1a2b4a', padding: '18px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
+        <div style={{ backgroundColor: '#0f172a', padding: '18px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
           <div>
             <h2 style={{ color: 'white', fontSize: '16px', fontWeight: 'bold', margin: 0 }}>Add New Project</h2>
-            <p style={{ color: '#93c5fd', fontSize: '12px', margin: 0 }}>Liberty Integrated Solutions</p>
+            <p style={{ color: '#94a3b8', fontSize: '12px', margin: 0 }}>Liberty Integrated Solutions</p>
           </div>
           <button
             onClick={onClose}
-            style={{ color: '#93c5fd', background: 'none', border: 'none', fontSize: '22px', cursor: 'pointer', lineHeight: 1 }}
+            style={{ color: '#94a3b8', background: 'none', border: 'none', fontSize: '22px', cursor: 'pointer', lineHeight: 1 }}
           >×</button>
         </div>
 
@@ -262,7 +262,7 @@ export default function AddProjectPanel({ onClose, onSaved }) {
           <button
             onClick={handleSubmit}
             disabled={saving}
-            style={{ flex: 2, padding: '10px', borderRadius: '6px', border: 'none', backgroundColor: saving ? '#93c5fd' : '#1a2b4a', color: 'white', fontSize: '14px', fontWeight: '600', cursor: saving ? 'not-allowed' : 'pointer' }}
+            style={{ flex: 2, padding: '10px', borderRadius: '6px', border: 'none', backgroundColor: saving ? '#94a3b8' : '#0f172a', color: 'white', fontSize: '14px', fontWeight: '600', cursor: saving ? 'not-allowed' : 'pointer' }}
           >
             {saving ? 'Saving...' : 'Save Project'}
           </button>

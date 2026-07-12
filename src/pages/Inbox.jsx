@@ -122,24 +122,24 @@ export default function Inbox({ user, onLogout }) {
 
   return (
     <PageShell user={user} onLogout={onLogout}>
-    <div style={{ minHeight: '100vh', backgroundColor: '#f0f2f5' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9' }}>
 
       {/* Header */}
-      <header style={{ backgroundColor: '#1a2b4a', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <header style={{ backgroundColor: '#0f172a', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <span style={{ color: 'white', fontWeight: '700', fontSize: '16px' }}>
           📋 {isManager ? 'Action Item Inbox' : 'My Action Items'}
         </span>
         {!isManager && (
-          <span style={{ color: '#93c5fd', fontSize: '13px' }}>— {user.name}</span>
+          <span style={{ color: '#94a3b8', fontSize: '13px' }}>— {user.name}</span>
         )}
       </header>
 
       {/* Stats Bar */}
       <div style={{ backgroundColor: '#1e3a5f', padding: '8px 24px', display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>Open: <strong style={{ color: '#ef4444' }}>{openCount}</strong></span>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>In Progress: <strong style={{ color: '#f59e0b' }}>{inProgressCount}</strong></span>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>Overdue: <strong style={{ color: '#f97316' }}>{overdueCount}</strong></span>
-        <span style={{ color: '#93c5fd', fontSize: '13px' }}>Total: <strong style={{ color: 'white' }}>{items.length}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>Open: <strong style={{ color: '#ef4444' }}>{openCount}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>In Progress: <strong style={{ color: '#f59e0b' }}>{inProgressCount}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>Overdue: <strong style={{ color: '#f97316' }}>{overdueCount}</strong></span>
+        <span style={{ color: '#94a3b8', fontSize: '13px' }}>Total: <strong style={{ color: 'white' }}>{items.length}</strong></span>
       </div>
 
       <div style={{ padding: '24px', maxWidth: '900px', margin: '0 auto' }}>
@@ -190,7 +190,7 @@ export default function Inbox({ user, onLogout }) {
             <button key={f} onClick={() => setStatusFilter(f)}
               style={{
                 padding: '6px 14px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '500',
-                backgroundColor: statusFilter === f ? '#1a2b4a' : 'white',
+                backgroundColor: statusFilter === f ? '#0f172a' : 'white',
                 color: statusFilter === f ? 'white' : '#374151',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
               }}>
@@ -219,7 +219,7 @@ export default function Inbox({ user, onLogout }) {
             <div key={group.projectId} style={{ marginBottom: '24px' }}>
               {/* Project group header */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '10px' }}>
-                <h2 style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#1a2b4a' }}>{group.label}</h2>
+                <h2 style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#0f172a' }}>{group.label}</h2>
                 <button
                   onClick={() => navigate(`/project/${group.projectId}`)}
                   style={{ fontSize: '11px', color: '#2563eb', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
