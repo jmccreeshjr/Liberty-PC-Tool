@@ -23,6 +23,11 @@ const projectSchema = new mongoose.Schema({
   openRFIs: { type: Number, default: 0 },
   openCOs: { type: Number, default: 0 },
   daysInPhase: { type: Number, default: 0 },
+  // Estimating Calendar linkage (Stage C events consumer) — the calendar owns
+  // job_number; this app displays it but never edits it directly.
+  estimating_project_id: { type: Number, index: true, sparse: true },
+  estimating_job_id:     { type: Number, index: true, sparse: true },
+  job_number:            { type: String, default: null },
   team: [{
     name: String,
     role: String

@@ -8,6 +8,7 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '.env') })
 
 const msauth = require('./msauth')
 const DirectoryUser = require('./models/DirectoryUser')
+const { startEventsConsumer } = require('./eventsConsumer')
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -139,6 +140,7 @@ app.get(/^(?!\/api\/|\/auth\/).*/, (req, res) => {
 mongoose.connect(process.env.MONGO_URI, { dbName: 'pc_tool' })
   .then(() => {
     console.log('Connected to MongoDB Atlas (pc_tool)')
+    startEventsConsumer()
     app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
   })
   .catch(err => console.error('MongoDB connection error:', err))
