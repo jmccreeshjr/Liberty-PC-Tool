@@ -49,12 +49,22 @@ function roleColor(slug) {
   return ROLE_COLOR_PALETTE[hash]
 }
 
+// A card shell used throughout the page — consistent border + shadow so cards
+// read clearly against the light app background (shadow-sm alone was too subtle).
+function Card({ className = '', children }) {
+  return (
+    <div className={`bg-white rounded-xl border border-gray-200 shadow-sm ${className}`}>
+      {children}
+    </div>
+  )
+}
+
 function TaskRow({ task, disabled, onToggle }) {
   const roleStyle = roleColor(task.role)
   return (
-    <div className="flex items-start gap-3 p-3 rounded-lg" style={{
-      backgroundColor: task.done ? '#f0fdf4' : '#fafafa',
-      border: `1px solid ${task.done ? '#bbf7d0' : '#e5e7eb'}`
+    <div className="flex items-start gap-3 p-3.5 rounded-lg border" style={{
+      backgroundColor: task.done ? '#f0fdf4' : '#ffffff',
+      borderColor: task.done ? '#bbf7d0' : '#e5e7eb'
     }}>
       <button
         onClick={() => !disabled && onToggle(task, !task.done)}
@@ -64,20 +74,57 @@ function TaskRow({ task, disabled, onToggle }) {
       >
         {task.done && <span className="text-white text-xs font-bold">✓</span>}
       </button>
-      <div className="flex-1">
-        <p className="text-sm" style={{
+      <div className="flex-1 min-w-0">
+        <p className="text-sm leading-snug" style={{
           textDecoration: task.done ? 'line-through' : 'none',
           color: task.done ? '#9ca3af' : '#1f2937'
         }}>{task.task}{!task.required && <span style={{ color: '#9ca3af', fontSize: 11 }}> (optional)</span>}</p>
         {task.done && task.completedBy && (
-          <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 2 }}>Completed by {task.completedBy}</p>
+          <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 3 }}>Completed by {task.completedBy}</p>
         )}
       </div>
-      <span className="text-xs font-medium px-2 py-0.5 rounded-full shrink-0"
+      <span className="text-xs font-medium px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap"
         style={{ backgroundColor: roleStyle.bg, color: roleStyle.text }}>
         {roleLabel(task.role)}
       </span>
     </div>
+  )
+}
+
+function ChecklistCard({ title, subtitle, tasks, disabled, onToggle, doneCount, showProgress, accentColor }) {
+  return (
+    <Card className="p-6">
+      <div className="flex items-start justify-between gap-4 mb-1">
+        <div>
+          <h2 className="font-bold text-gray-900 text-lg">{title}</h2>
+          {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+        </div>
+        {showProgress && (
+          <div className="text-right shrink-0">
+            <div className="text-2xl font-bold leading-none" style={{ color: accentColor }}>{doneCount}/{tasks.length}</div>
+            <div className="text-xs text-gray-400 mt-1">steps complete</div>
+          </div>
+        )}
+      </div>
+
+      {showProgress && (
+        <div className="w-full bg-gray-100 rounded-full h-2 my-4">
+          <div className="h-2 rounded-full transition-all" style={{
+            width: `${tasks.length > 0 ? (doneCount / tasks.length) * 100 : 0}%`,
+            backgroundColor: accentColor
+          }} />
+        </div>
+      )}
+
+      <div className={`space-y-2.5 ${showProgress ? '' : 'mt-4'}`}>
+        {tasks.length === 0 && (
+          <p className="text-sm text-gray-400 italic">No tasks in this section.</p>
+        )}
+        {tasks.map(task => (
+          <TaskRow key={task.id} task={task} disabled={disabled} onToggle={onToggle} />
+        ))}
+      </div>
+    </Card>
   )
 }
 
@@ -163,6 +210,14 @@ export default function ProjectDetail({ user, onLogout }) {
   const billingRecurring = recurringTasks.filter(t => t.recurringCategory === 'billing')
   const canManage = user?.role === 'Project Coordinator' || user?.role === 'Executive'
 
+  const stats = [
+    ...(project.job_number ? [{ label: 'Job #', value: project.job_number }] : []),
+    { label: 'Contract Value', value: project.contractValue ? `$${Number(project.contractValue).toLocaleString()}` : '--' },
+    { label: 'Billed',         value: project.billingPercent != null ? `${project.billingPercent}%` : '--' },
+    { label: 'Start Date',     value: project.startDate || '--' },
+    { label: 'Completion',     value: project.completionDate || '--' },
+  ]
+
   return (
     <PageShell user={user} onLogout={onLogout}>
     <div className="min-h-screen" style={{ backgroundColor: '#f1f5f9' }}>
@@ -176,54 +231,51 @@ export default function ProjectDetail({ user, onLogout }) {
         <span className="text-white font-semibold text-sm">{project.number} — {project.name}</span>
       </header>
 
-      <div className="px-6 py-6 max-w-6xl mx-auto">
+      <div className="px-6 py-6 max-w-6xl mx-auto space-y-5">
 
         {/* Project Header Card */}
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-5">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-3 mb-2 flex-wrap">
-                <span className="text-xs font-mono text-gray-400">{project.number}</span>
-                <span className="text-xs px-2 py-0.5 rounded-full text-white font-medium" style={{ backgroundColor: phase.color }}>
-                  Phase {project.phase} — {phase.name}
-                </span>
-                <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{ backgroundColor: lifecycle.bg, color: lifecycle.text }}>
-                  {lifecycle.label}
-                </span>
-                <span className="text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1" style={{ backgroundColor: status.bg, color: status.text }}>
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: status.dot }} />
-                  {status.label}
-                </span>
-              </div>
-              <h1 className="text-2xl font-bold text-gray-900">{project.name}</h1>
-              <p className="text-gray-500 mt-1">
-                {[project.customer, project.sector, project.union].filter(Boolean).join(' · ') || 'No additional details yet'}
-              </p>
-            </div>
-            <div className="flex gap-3 flex-wrap items-start">
-              {[
-                ...(project.job_number ? [{ label: 'Job #', value: project.job_number }] : []),
-                { label: 'Contract Value', value: project.contractValue ? `$${Number(project.contractValue).toLocaleString()}` : '--' },
-                { label: 'Billed',         value: project.billingPercent != null ? `${project.billingPercent}%` : '--' },
-                { label: 'Start Date',     value: project.startDate || '--' },
-                { label: 'Completion',     value: project.completionDate || '--' },
-              ].map(({ label, value }) => (
-                <div key={label} className="text-center bg-gray-50 rounded-lg px-4 py-3">
+        <Card className="p-6">
+          {/* Badges */}
+          <div className="flex items-center gap-2 mb-3 flex-wrap">
+            <span className="text-xs font-mono text-gray-400">{project.number}</span>
+            <span className="text-xs px-2.5 py-1 rounded-full text-white font-medium" style={{ backgroundColor: phase.color }}>
+              Phase {project.phase} — {phase.name}
+            </span>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ backgroundColor: lifecycle.bg, color: lifecycle.text }}>
+              {lifecycle.label}
+            </span>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1.5" style={{ backgroundColor: status.bg, color: status.text }}>
+              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: status.dot }} />
+              {status.label}
+            </span>
+          </div>
+
+          {/* Title */}
+          <h1 className="text-2xl font-bold text-gray-900">{project.name}</h1>
+          <p className="text-gray-500 mt-1 text-sm">
+            {[project.customer, project.sector, project.union].filter(Boolean).join(' · ') || 'No additional details yet'}
+          </p>
+
+          {/* Stats + advance action — its own row, clearly separated from the title */}
+          <div className="mt-5 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-6">
+              {stats.map(({ label, value }) => (
+                <div key={label}>
                   <div className="text-sm font-bold text-gray-800">{value}</div>
-                  <div className="text-xs text-gray-400">{label}</div>
+                  <div className="text-xs text-gray-400 mt-0.5">{label}</div>
                 </div>
               ))}
-              {canManage && !isArchived && (
-                <button
-                  onClick={handleAdvance}
-                  disabled={advancing}
-                  className="text-sm font-semibold px-4 py-3 rounded-lg text-white"
-                  style={{ backgroundColor: advancing ? '#94a3b8' : phase.color }}
-                >
-                  {advancing ? 'Advancing…' : project.phase >= 11 ? 'Complete & Archive' : 'Advance Phase →'}
-                </button>
-              )}
             </div>
+            {canManage && !isArchived && (
+              <button
+                onClick={handleAdvance}
+                disabled={advancing}
+                className="text-sm font-semibold px-5 py-2.5 rounded-lg text-white shrink-0 transition hover:opacity-90"
+                style={{ backgroundColor: advancing ? '#94a3b8' : phase.color }}
+              >
+                {advancing ? 'Advancing…' : project.phase >= 11 ? 'Complete & Archive' : 'Advance Phase →'}
+              </button>
+            )}
           </div>
 
           {advanceMsg && (
@@ -233,11 +285,11 @@ export default function ProjectDetail({ user, onLogout }) {
           )}
 
           {/* Phase Progress Bar */}
-          <div className="mt-5">
+          <div className="mt-5 pt-5 border-t border-gray-100">
             <div className="flex gap-1">
               {PHASES.map(p => (
                 <div key={p.num} className="flex-1">
-                  <div className="h-2 rounded-full mb-1" style={{
+                  <div className="h-2 rounded-full mb-1.5" style={{
                     backgroundColor: p.num <= project.phase ? phase.color : '#e5e7eb',
                     opacity: p.num === project.phase ? 1 : p.num < project.phase ? 0.5 : 0.2
                   }} />
@@ -250,106 +302,86 @@ export default function ProjectDetail({ user, onLogout }) {
               ))}
             </div>
           </div>
-        </div>
+        </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
           {/* SOP Checklist */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="bg-white rounded-xl shadow-sm p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h2 className="font-bold text-gray-900 text-lg">Phase {project.phase} SOP Checklist</h2>
-                  <p className="text-sm text-gray-500">{phase.name}</p>
-                </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold" style={{ color: phase.color }}>{doneTasks}/{tasks.length}</div>
-                  <div className="text-xs text-gray-400">steps complete</div>
-                </div>
-              </div>
+            <ChecklistCard
+              title={`Phase ${project.phase} SOP Checklist`}
+              subtitle={phase.name}
+              tasks={tasks}
+              doneCount={doneTasks}
+              showProgress
+              accentColor={phase.color}
+              disabled={isArchived}
+              onToggle={handleToggle}
+            />
 
-              <div className="w-full bg-gray-100 rounded-full h-2 mb-5">
-                <div className="h-2 rounded-full transition-all" style={{
-                  width: `${tasks.length > 0 ? (doneTasks / tasks.length) * 100 : 0}%`,
-                  backgroundColor: phase.color
-                }} />
-              </div>
-
-              <div className="space-y-3">
-                {tasks.length === 0 && (
-                  <p className="text-sm text-gray-400 italic">No SOP tasks defined for this phase.</p>
-                )}
-                {tasks.map(task => (
-                  <TaskRow key={task.id} task={task} disabled={isArchived} onToggle={handleToggle} />
-                ))}
-              </div>
-            </div>
-
-            {/* Recurring — Safety */}
             {showRecurring && safetyRecurring.length > 0 && (
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="font-bold text-gray-900 text-lg mb-1">Recurring — Safety</h2>
-                <p className="text-sm text-gray-500 mb-4">Ongoing workstream during Job Execution — not required for phase advancement</p>
-                <div className="space-y-3">
-                  {safetyRecurring.map(task => (
-                    <TaskRow key={task.id} task={task} disabled={isArchived} onToggle={handleToggle} />
-                  ))}
-                </div>
-              </div>
+              <ChecklistCard
+                title="Recurring — Safety"
+                subtitle="Ongoing workstream during Job Execution — not required for phase advancement"
+                tasks={safetyRecurring}
+                disabled={isArchived}
+                onToggle={handleToggle}
+              />
             )}
 
-            {/* Recurring — Billing */}
             {showRecurring && billingRecurring.length > 0 && (
-              <div className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="font-bold text-gray-900 text-lg mb-1">Recurring — Billing</h2>
-                <p className="text-sm text-gray-500 mb-4">Ongoing workstream during Job Execution — not required for phase advancement</p>
-                <div className="space-y-3">
-                  {billingRecurring.map(task => (
-                    <TaskRow key={task.id} task={task} disabled={isArchived} onToggle={handleToggle} />
-                  ))}
-                </div>
-              </div>
+              <ChecklistCard
+                title="Recurring — Billing"
+                subtitle="Ongoing workstream during Job Execution — not required for phase advancement"
+                tasks={billingRecurring}
+                disabled={isArchived}
+                onToggle={handleToggle}
+              />
             )}
           </div>
 
           {/* Right Panel */}
-          <div className="space-y-4">
+          <div className="space-y-5">
 
             {/* Project Team */}
-            <div className="bg-white rounded-xl shadow-sm p-5">
-              <h3 className="font-bold text-gray-900 mb-3">Project Team</h3>
-              {[
-                { role: 'Project Manager', name: project.pm       || '--' },
-                { role: 'Union Local',     name: project.union    || '--' },
-                { role: 'Sector',          name: project.sector   || '--' },
-                { role: 'Customer / GC',   name: project.customer || '--' },
-              ].map(({ role, name }) => (
-                <div key={role} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
-                  <span className="text-xs text-gray-500">{role}</span>
-                  <span className="text-xs font-semibold text-gray-800">{name}</span>
-                </div>
-              ))}
-            </div>
+            <Card className="p-5">
+              <h3 className="font-bold text-gray-900 mb-1">Project Team</h3>
+              <div className="divide-y divide-gray-100">
+                {[
+                  { role: 'Project Manager', name: project.pm       || '--' },
+                  { role: 'Union Local',     name: project.union    || '--' },
+                  { role: 'Sector',          name: project.sector   || '--' },
+                  { role: 'Customer / GC',   name: project.customer || '--' },
+                ].map(({ role, name }) => (
+                  <div key={role} className="flex justify-between items-center py-2.5">
+                    <span className="text-xs text-gray-500">{role}</span>
+                    <span className="text-xs font-semibold text-gray-800">{name}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
 
             {/* Open Items */}
-            <div className="bg-white rounded-xl shadow-sm p-5">
-              <h3 className="font-bold text-gray-900 mb-3">Open Items</h3>
-              {[
-                { label: 'Action Items',       value: project.openItems   || 0, color: '#f97316' },
-                { label: 'Open RFIs',          value: project.openRFIs    || 0, color: '#3b82f6' },
-                { label: 'Open Change Orders', value: project.openCOs     || 0, color: '#8b5cf6' },
-                { label: 'Days in Phase',      value: project.daysInPhase || 0, color: '#64748b' },
-              ].map(({ label, value, color }) => (
-                <div key={label} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
-                  <span className="text-xs text-gray-500">{label}</span>
-                  <span className="text-sm font-bold" style={{ color }}>{value}</span>
-                </div>
-              ))}
-            </div>
+            <Card className="p-5">
+              <h3 className="font-bold text-gray-900 mb-1">Open Items</h3>
+              <div className="divide-y divide-gray-100">
+                {[
+                  { label: 'Action Items',       value: project.openItems   || 0, color: '#f97316' },
+                  { label: 'Open RFIs',          value: project.openRFIs    || 0, color: '#3b82f6' },
+                  { label: 'Open Change Orders', value: project.openCOs     || 0, color: '#8b5cf6' },
+                  { label: 'Days in Phase',      value: project.daysInPhase || 0, color: '#64748b' },
+                ].map(({ label, value, color }) => (
+                  <div key={label} className="flex justify-between items-center py-2.5">
+                    <span className="text-xs text-gray-500">{label}</span>
+                    <span className="text-sm font-bold" style={{ color }}>{value}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
 
             {/* Timeline */}
             {timeline.length > 0 && (
-              <div className="bg-white rounded-xl shadow-sm p-5">
+              <Card className="p-5">
                 <h3 className="font-bold text-gray-900 mb-3">Timeline</h3>
                 <div className="space-y-3 max-h-80 overflow-y-auto">
                   {timeline.map(entry => (
@@ -361,11 +393,11 @@ export default function ProjectDetail({ user, onLogout }) {
                     </div>
                   ))}
                 </div>
-              </div>
+              </Card>
             )}
 
             {/* Quick Actions */}
-            <div className="bg-white rounded-xl shadow-sm p-5">
+            <Card className="p-5">
               <h3 className="font-bold text-gray-900 mb-3">Quick Actions</h3>
               <div className="space-y-2">
                 {[
@@ -379,7 +411,7 @@ export default function ProjectDetail({ user, onLogout }) {
                   </button>
                 ))}
               </div>
-            </div>
+            </Card>
 
           </div>
         </div>
