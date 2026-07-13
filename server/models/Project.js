@@ -28,6 +28,14 @@ const projectSchema = new mongoose.Schema({
   estimating_project_id: { type: Number, index: true, sparse: true },
   estimating_job_id:     { type: Number, index: true, sparse: true },
   job_number:            { type: String, default: null },
+  // Labor-burn rollup from the Manpower Board's manpower.hours_week events
+  // (BOARD_TO_PC_EVENTS_PLAN.md Part B). Storage only for now — no dashboard/
+  // metrics UI yet; that's deferred to a usability review.
+  labor: {
+    est_hours:     { type: Number, default: null },
+    burned_hours:  { type: Number, default: null },
+    as_of:         { type: Date, default: null },
+  },
   team: [{
     name: String,
     role: String
@@ -45,6 +53,8 @@ const projectSchema = new mongoose.Schema({
     // Excluded from phase-gate required-task checks; rendered in their own sections.
     recurring: { type: String, enum: ['daily', 'weekly', 'monthly', null], default: null },
     recurringCategory: { type: String, enum: ['safety', 'billing', null], default: null },
+    // Event type whose consumption auto-checks this task (e.g. 'crew.assigned').
+    auto_evidence: { type: String, default: null },
   }]
 }, { timestamps: true })
 

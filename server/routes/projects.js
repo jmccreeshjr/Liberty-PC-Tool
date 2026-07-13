@@ -115,6 +115,7 @@ function resyncSopTasks(project) {
       existing.role              = masterTask.role
       existing.recurring         = masterTask.recurring
       existing.recurringCategory = masterTask.recurringCategory
+      existing.auto_evidence     = masterTask.auto_evidence
       if (alreadyPassed && !existing.done) {
         existing.done        = true
         existing.completedBy = 'system (phase advance)'
