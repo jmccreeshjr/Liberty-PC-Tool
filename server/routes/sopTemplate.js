@@ -150,6 +150,7 @@ async function applyTemplateTaskToAllProjects(template) {
         required:          template.required,
         recurring:         template.recurring,
         recurringCategory: template.recurringCategory,
+        auto_evidence:     template.auto_evidence,
         done:              alreadyPassed,
         completedBy:       alreadyPassed ? 'system (phase advance)' : null,
         completedAt:       alreadyPassed ? new Date() : null,
@@ -171,6 +172,7 @@ async function propagateTemplateUpdate(template) {
       task.role              = template.role
       task.recurring         = template.recurring
       task.recurringCategory = template.recurringCategory
+      task.auto_evidence     = template.auto_evidence
       recalcPhaseStats(project)
       await project.save()
     }
@@ -191,6 +193,7 @@ function resyncProjectFromTemplates(project, templates) {
       existing.role              = template.role
       existing.recurring         = template.recurring
       existing.recurringCategory = template.recurringCategory
+      existing.auto_evidence     = template.auto_evidence
       if (alreadyPassed && !existing.done) {
         existing.done        = true
         existing.completedBy = 'system (resync)'
@@ -206,6 +209,7 @@ function resyncProjectFromTemplates(project, templates) {
       required:          template.required,
       recurring:         template.recurring,
       recurringCategory: template.recurringCategory,
+      auto_evidence:     template.auto_evidence,
       done:              alreadyPassed,
       completedBy:       alreadyPassed ? 'system (resync)' : null,
       completedAt:       alreadyPassed ? new Date() : null,

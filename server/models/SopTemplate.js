@@ -16,6 +16,8 @@ const sopTemplateSchema = new mongoose.Schema({
   // Excluded from phase-gate required-task checks; rendered in their own sections.
   recurring:         { type: String, enum: ['daily', 'weekly', 'monthly', null], default: null },
   recurringCategory: { type: String, enum: ['safety', 'billing', null], default: null },
+  // Event type whose consumption auto-checks this task (e.g. 'crew.assigned').
+  auto_evidence: { type: String, default: null },
   addedAt:  { type: Date, default: Date.now },
   addedBy:  { type: String, default: '' },
 }, { timestamps: true })

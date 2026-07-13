@@ -64,7 +64,7 @@ const SOP_TASKS = {
   ],
   8: [
     { id: '8-1', phase: 8, role: 'superintendent', task: 'Confirm site badging, check-in procedure, and crew clearances', required: true },
-    { id: '8-2', phase: 8, role: 'foreman',        task: 'Coordinate crew arrival and confirm mobilization date with the GC', required: true },
+    { id: '8-2', phase: 8, role: 'foreman',        task: 'Coordinate crew arrival and confirm mobilization date with the GC', required: true, auto_evidence: 'crew.assigned' },
     { id: '8-3', phase: 8, role: 'foreman',        task: 'Conduct Day 1 site orientation and the first toolbox talk', required: true },
     { id: '8-4', phase: 8, role: 'foreman',        task: 'Verify tool and material deliveries against the Tool Takeoff Sheet and POs', required: true },
   ],
@@ -84,6 +84,7 @@ const SOP_TASKS = {
     { id: '9-r6', phase: 9, role: 'accounting',     task: 'Submit certified payroll on the required schedule if prevailing wage applies', required: false, recurring: 'weekly', recurringCategory: 'billing' },
   ],
   10: [
+    { id: '10-0', phase: 10, role: 'pm',         task: 'Confirm field work complete and crew demobilized', required: true, auto_evidence: 'manpower.job_completed' },
     { id: '10-1', phase: 10, role: 'pm',         task: 'Prepare final billing and confirm the final contract amount', required: true },
     { id: '10-2', phase: 10, role: 'accounting', task: 'Enter the final invoice and release the unconditional lien waiver upon payment', required: true },
     { id: '10-3', phase: 10, role: 'pm',         task: 'Manage the punch list to 100% completion and GC sign-off', required: true },
