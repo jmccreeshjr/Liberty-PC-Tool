@@ -3,20 +3,23 @@
 // State is persisted in localStorage so user preferences survive page reloads.
 
 import { useNavigate, useLocation } from 'react-router-dom'
+import {
+  LayoutDashboard, ClipboardList, BarChart3, Settings, FileText, Lightbulb,
+  ChevronLeft, ChevronRight, ArrowLeftRight, LogOut,
+} from 'lucide-react'
 
 const NAV_ITEMS = [
-  { path: '/dashboard',      icon: '🏠', label: 'Dashboard'      },
-  { path: '/inbox',          icon: '📋', label: 'Inbox'          },
-  { path: '/reports',        icon: '📊', label: 'Reports',        roles: ['Project Coordinator', 'Executive'] },
-  { path: '/settings',       icon: '⚙️', label: 'Settings',       roles: ['Project Coordinator', 'Executive'] },
-  { path: '/sop-governance', icon: '📐', label: 'SOP Governance', roles: ['Project Coordinator', 'Admin', 'Executive'] },
-  { path: '/ideas',          icon: '💡', label: 'Ideas'           },
+  { path: '/dashboard',      icon: LayoutDashboard, label: 'Dashboard'      },
+  { path: '/inbox',          icon: ClipboardList,   label: 'Inbox'          },
+  { path: '/reports',        icon: BarChart3,       label: 'Reports',        roles: ['Project Coordinator', 'Executive'] },
+  { path: '/settings',       icon: Settings,        label: 'Settings',       roles: ['Project Coordinator', 'Executive'] },
+  { path: '/sop-governance', icon: FileText,        label: 'SOP Governance', roles: ['Project Coordinator', 'Admin', 'Executive'] },
+  { path: '/ideas',          icon: Lightbulb,       label: 'Ideas'           },
 ]
 
 export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docked, setDocked }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const W = collapsed ? 56 : 220
 
   const toggle = () => {
     const next = !collapsed
@@ -53,30 +56,30 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
 
       {/* ── Logo + collapse button ── */}
       <div style={{
-        padding: collapsed ? '14px 0' : '14px 16px',
+        padding: collapsed ? '14px 8px' : '16px',
         display: 'flex', alignItems: 'center',
         justifyContent: collapsed ? 'center' : 'space-between',
         borderBottom: '1px solid rgba(255,255,255,0.1)',
         minHeight: 58, flexShrink: 0,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
+        {collapsed ? (
           <div style={{ backgroundColor: 'white', borderRadius: 6, width: 30, height: 30, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <span style={{ fontWeight: 900, fontSize: 13, color: '#0f172a' }}>L</span>
           </div>
-          {!collapsed && (
-            <div style={{ overflow: 'hidden' }}>
-              <div style={{ color: 'white', fontWeight: 'bold', fontSize: 12, lineHeight: 1, whiteSpace: 'nowrap' }}>LIBERTY</div>
-              <div style={{ color: '#94a3b8', fontSize: 10, lineHeight: 1.4, whiteSpace: 'nowrap' }}>INTEGRATED SOLUTIONS</div>
-            </div>
-          )}
-        </div>
+        ) : (
+          <img
+            src="/branding/liberty-logo-white-text.png"
+            alt="Liberty Integrated Solutions"
+            style={{ height: 34, width: 'auto', objectFit: 'contain' }}
+          />
+        )}
         {!collapsed && (
           <button
             onClick={toggle}
             title="Collapse sidebar"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', fontSize: 15, padding: '2px 4px', flexShrink: 0, lineHeight: 1 }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: '2px 4px', flexShrink: 0, display: 'flex' }}
           >
-            {docked === 'left' ? '◀' : '▶'}
+            {docked === 'left' ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
           </button>
         )}
       </div>
@@ -85,6 +88,7 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
       <nav style={{ flex: 1, paddingTop: 6, overflowY: 'auto' }}>
         {visibleItems.map(item => {
           const active = isActive(item.path)
+          const Icon = item.icon
           return (
             <button
               key={item.path}
@@ -104,7 +108,7 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
                 textAlign: 'left',
               }}
             >
-              <span style={{ fontSize: 17, flexShrink: 0, lineHeight: 1 }}>{item.icon}</span>
+              <Icon size={18} style={{ flexShrink: 0 }} />
               {!collapsed && (
                 <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {item.label}
@@ -133,9 +137,9 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
           <button
             onClick={toggle}
             title="Expand sidebar"
-            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8px 0', background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', fontSize: 15, marginBottom: 2 }}
+            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8px 0', background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', marginBottom: 2 }}
           >
-            {docked === 'left' ? '▶' : '◀'}
+            {docked === 'left' ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
           </button>
         )}
 
@@ -151,7 +155,7 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
             color: '#64748b', fontSize: 11, marginBottom: 2,
           }}
         >
-          <span style={{ fontSize: 14 }}>{docked === 'left' ? '⇥' : '⇤'}</span>
+          <ArrowLeftRight size={14} />
           {!collapsed && <span>Move to {docked === 'left' ? 'right' : 'left'}</span>}
         </button>
 
@@ -167,7 +171,7 @@ export default function Sidebar({ user, onLogout, collapsed, setCollapsed, docke
             color: '#94a3b8', fontSize: 11,
           }}
         >
-          <span style={{ fontSize: 14 }}>🚪</span>
+          <LogOut size={14} />
           {!collapsed && <span>Sign Out</span>}
         </button>
       </div>
